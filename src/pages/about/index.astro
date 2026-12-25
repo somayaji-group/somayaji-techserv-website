@@ -1,0 +1,47 @@
+---
+// About > Who we are. Story, vision, mission and values come from "about" in src/data/site.json.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+const a = site.about;
+const title = 'About SOMAYAJI TechSERV | A SOMAYAJI Group company';
+---
+<Base fullTitle={title}>
+<div class="lt">
+<PageHero eyebrow="Who we are" title="Services that" line2="move credit."
+  sub="Digital lending services and the OrangeFINNEX marketplace, from a SOMAYAJI Group company."
+  buttons={[{ label: 'Talk to us', href: '/contact/' }]} />
+
+<section class="s-white" id="story">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">Our story</p><h2 class="h2">Who we are.</h2></div>
+      <div><p class="body">{a.story}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-grey" id="vision">
+  <div class="wrap">
+    <div class="lc c2">
+      <div class="bar"><h3>Vision</h3><p>{a.vision}</p></div>
+      <div class="bar"><h3>Mission</h3><p>{a.mission}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" id="values">
+  <div class="wrap">
+    <p class="kicker">Our values</p>
+    <h2 class="h2">How we work.</h2>
+    <div class="lc c4">
+      {a.values.map((v) => <div class="bar"><h3>{v.title}</h3><p>{v.text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<Cta />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

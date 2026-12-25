@@ -1,0 +1,32 @@
+---
+// Site footer. Contact details and certifications come from src/data/site.json.
+// Keep the Privacy policy and Terms of use links.
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+const c = site.contact;
+const ownerName = site.legalName.includes('PLACEHOLDER') ? site.name : site.legalName.replace(/\.$/, '');
+const showCin = !site.cin.includes('PLACEHOLDER');
+---
+<footer class="foot foot-group">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="foot-logo"><span class="logo-text">SOMAYAJI <b>TechSERV</b></span></span>
+        <p class="foot-brief">{site.footerBrief}</p>
+        <div class="foot-certs">{site.certifications.map((x) => <span>{x.name}</span>)}</div>
+      </div>
+      <div><h4>About</h4><ul><li><a href="/about/">Who we are</a></li><li><a href="https://somayaji-group.com/" rel="noopener">SOMAYAJI Group ↗</a></li><li><a href="https://somayaji-fintech.com/" rel="noopener">SOMAYAJI FinTECH ↗</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="/services/digital-lending/">Digital lending</a></li><li><a href="/services/digital-marketplace/">OrangeFINNEX marketplace</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="/contact/">Contact us</a></li><li><a href="/contact/become-a-partner/">Become a partner</a></li></ul></div>
+    </div>
+    <div class="foot-mid">
+      <div><h4>Visit us</h4><p>{c.addressLines.map((l, i) => <>{l}{i < c.addressLines.length - 1 && <>,<br /></>}</>)}</p></div>
+      <div><h4>Write or call</h4><p><a href={`mailto:${c.email}`}>{c.email}</a><br /><a href={`tel:${c.phoneLink}`}>{c.phone}</a></p></div>
+      <div><h4>Working hours</h4><p>{c.hours}</p></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {ownerName}. All rights reserved.{showCin && <> CIN: {site.cin}</>}</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="/terms/">Terms of use</a><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a></nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,130 @@
+{
+  "siteKey": "techserv",
+  "name": "SOMAYAJI TechSERV",
+  "legalName": "[PLACEHOLDER: legal entity name, e.g. SOMAYAJI TechSERV Pvt. Ltd.]",
+  "tagline": "Services and the OrangeFINNEX marketplace.",
+  "description": "SOMAYAJI TechSERV, a SOMAYAJI Group company, delivers digital lending services and runs OrangeFINNEX, the multi-lender marketplace that connects banks, NBFCs and fintech lenders with merchants, DSAs and borrowers.",
+  "footerBrief": "SOMAYAJI TechSERV: digital lending services and the OrangeFINNEX marketplace. A SOMAYAJI Group company, Bengaluru.",
+  "cin": "[PLACEHOLDER: CIN]",
+  "contact": {
+    "email": "cbt@somayaji-group.com",
+    "phone": "+91 73497 45581–85",
+    "phoneLink": "+917349745581",
+    "addressLines": [
+      "#401, Eden Park, 20, Vittal Mallya Road",
+      "Bengaluru 560 001, India"
+    ],
+    "hours": "Monday – Saturday, 9:00 AM – 6:00 PM IST"
+  },
+  "social": {
+    "linkedin": "",
+    "youtube": "https://www.youtube.com/@somayajigroup9834"
+  },
+  "certifications": [
+    {
+      "name": "ISO 27001:2022",
+      "text": "Information security"
+    },
+    {
+      "name": "ISO 9001:2015",
+      "text": "Quality management"
+    },
+    {
+      "name": "CMMI Level 3",
+      "text": "Process maturity"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "title": "Services that move credit.",
+      "text": "A SOMAYAJI Group company for lending services and marketplaces.",
+      "links": [
+        {
+          "label": "Who we are",
+          "desc": "Our story, vision and values",
+          "href": "/about/"
+        },
+        {
+          "label": "SOMAYAJI Group",
+          "desc": "Our parent group",
+          "href": "https://somayaji-group.com/",
+          "external": true
+        },
+        {
+          "label": "SOMAYAJI FinTECH",
+          "desc": "Technology and solutions",
+          "href": "https://somayaji-fintech.com/",
+          "external": true
+        }
+      ]
+    },
+    {
+      "label": "Services",
+      "title": "Lending services, end to end.",
+      "text": "We help lenders reach borrowers and lend digitally.",
+      "links": [
+        {
+          "label": "Digital lending",
+          "desc": "Launch and scale digital loans",
+          "href": "/services/digital-lending/"
+        },
+        {
+          "label": "OrangeFINNEX marketplace",
+          "desc": "Credit through partners and merchants",
+          "href": "/services/digital-marketplace/"
+        }
+      ]
+    },
+    {
+      "label": "Contact",
+      "title": "Let's put credit where it is needed.",
+      "text": "Our team responds personally.",
+      "links": [
+        {
+          "label": "Contact us",
+          "desc": "Enquiries and demos",
+          "href": "/contact/"
+        },
+        {
+          "label": "Become a partner",
+          "desc": "Join the OrangeFINNEX network",
+          "href": "/contact/become-a-partner/"
+        }
+      ]
+    }
+  ],
+  "home": {
+    "heroEyebrow": "SOMAYAJI TechSERV · A SOMAYAJI Group company",
+    "heroTitle": "Credit that reaches people",
+    "heroTitleLine2": "where they already are.",
+    "heroText": "[PLACEHOLDER: 2–3 lines about TechSERV.] We deliver digital lending services and run OrangeFINNEX, the marketplace that connects lenders with merchants, DSAs and borrowers."
+  },
+  "about": {
+    "story": "[PLACEHOLDER: TechSERV's story: when it started, what it does, and how it works with the rest of SOMAYAJI Group.]",
+    "vision": "[PLACEHOLDER: vision]",
+    "mission": "[PLACEHOLDER: mission]",
+    "values": [
+      {
+        "title": "Institutional discipline",
+        "text": "We follow process, governance and controls, because institutions depend on it."
+      },
+      {
+        "title": "Innovation with purpose",
+        "text": "We build technology that solves real problems for real institutions."
+      },
+      {
+        "title": "Accountability",
+        "text": "We own outcomes, not just deliverables."
+      },
+      {
+        "title": "Long-term thinking",
+        "text": "We design for decades, not quarters."
+      }
+    ]
+  }
+}

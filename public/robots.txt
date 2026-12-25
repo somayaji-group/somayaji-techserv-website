@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somayaji-techserv.com/sitemap.xml

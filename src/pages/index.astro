@@ -1,0 +1,69 @@
+---
+// Home page. Hero text comes from "home" in src/data/site.json; the rest is written below.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import site from '../data/site.json';
+const h = site.home;
+const title = 'SOMAYAJI TechSERV | Digital lending services and the OrangeFINNEX marketplace';
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization',
+  name: site.name, url: 'https://somayaji-techserv.com/', description: site.description,
+  parentOrganization: { '@type': 'Organization', name: 'SOMAYAJI Group', url: 'https://somayaji-group.com/' },
+  email: site.contact.email,
+};
+const services = [
+  { title: 'Digital lending', text: 'Take retail, MSME and agri lending fully digital, from the first enquiry to the final recovery.', href: '/services/digital-lending/' },
+  { title: 'OrangeFINNEX marketplace', text: 'A multi-lender marketplace that connects lenders with merchants, DSAs and borrowers.', href: '/services/digital-marketplace/' },
+  { title: 'Become a partner', text: 'Lenders, DSAs and merchants can join the OrangeFINNEX network.', href: '/contact/become-a-partner/' },
+];
+const serve = [
+  { title: 'Banks', text: 'New customers without new branches.' },
+  { title: 'NBFCs', text: 'Wider distribution and faster lending.' },
+  { title: 'Fintech lenders', text: 'Plug in through APIs.' },
+  { title: 'Merchants and DSAs', text: 'Offer credit to your customers.' },
+];
+---
+<Base fullTitle={title}>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(org)}></script>
+<div class="lt">
+<PageHero eyebrow={h.heroEyebrow} title={h.heroTitle} line2={h.heroTitleLine2} sub={h.heroText}
+  buttons={[{ label: 'Talk to us', href: '/contact/' }, { label: 'Become a partner', href: '/contact/become-a-partner/' }]} />
+
+<section class="s-white" id="services">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2 class="h2">Services that move credit.</h2>
+    <div class="cards">
+      {services.map((s) => <a class="card" href={s.href}><h3>{s.title}</h3><p>{s.text}</p><span class="link"><span>Find out more</span></span></a>)}
+    </div>
+  </div>
+</section>
+
+<section class="s-grey" id="who">
+  <div class="wrap">
+    <p class="kicker">Who we serve</p>
+    <h2 class="h2">Built for lenders and the partners who bring them borrowers.</h2>
+    <div class="lc c4">
+      {serve.map((s) => <div class="bar"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+    </div>
+    <p class="micro x-mt24">OrangeFINNEX is a technology platform only. It does not lend money or take credit decisions. Lending decisions, underwriting, capital and collections stay with the participating regulated institutions.</p>
+  </div>
+</section>
+
+<section class="s-white" id="group">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">Part of SOMAYAJI Group</p><h2 class="h2">One group, one standard of care.</h2></div>
+      <div>
+        <p class="body">SOMAYAJI TechSERV is a company of SOMAYAJI Group, founded in Bengaluru in 2013. We work with SOMAYAJI FinTECH, which builds the OrangeSUITE platform, so lenders get technology and services from one team.</p>
+        <p class="body"><a href="https://somayaji-group.com/" rel="noopener">Visit SOMAYAJI Group ↗</a> · <a href="https://somayaji-fintech.com/" rel="noopener">Visit SOMAYAJI FinTECH ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Cta title="Let's put credit where it is" em="needed." text="Tell us what you want to achieve. Our team responds personally." />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>
