@@ -1,0 +1,72 @@
+---
+// Partner > Launch your own marketplace (OrangeFINNEX on the partner's infrastructure).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import LaunchMap from '../../components/LaunchMap.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+const faqs = [
+  { q: 'Does it run on our servers?', a: 'Yes. OrangeFINNEX can be set up on your own infrastructure, whether that is on your premises, in your cloud or a mix of both.' },
+  { q: 'Will our customers see your brand?', a: 'The marketplace carries your name, logo and colours. We stay in the background as your technology provider.' },
+  { q: 'Who lends the money?', a: 'Regulated lenders on your marketplace, such as banks, NBFCs and MFIs. SOMAYAJI TechSERV provides the technology and does not lend or take credit decisions.' },
+  { q: 'What rules apply to us?', a: 'That depends on your role and your agreements with lenders. You are responsible for any registrations and regulatory requirements that apply to your business. We recommend that you take your own advice early.' },
+  { q: 'Can we start with a few modules?', a: 'Yes. The modules work together or on their own, so you can start with what you need and add more later.' },
+];
+---
+<Base fullTitle="Launch Your Own Lending Marketplace | OrangeFINNEX" description="Set up OrangeFINNEX on your own infrastructure and run a digital lending marketplace under your brand, with technology and support from SOMAYAJI TechSERV.">
+<div class="lt">
+<PageHero crumb="Partner" crumbHref="/partner/" eyebrow="Launch your own marketplace" title="Own the marketplace." line2="Skip the build."
+  sub="Set up OrangeFINNEX on your infrastructure, under your brand. We bring the lending technology. You bring the market."
+  buttons={[{ label: 'Start a conversation', href: '/partner/become-a-partner/#launch' }, { label: 'See the platform', href: '/orangefinnex/' }]} />
+
+<section class="s-dark ts-glow" id="map">
+  <div class="wrap">
+    <p class="kicker">How it is set up</p>
+    <h2 class="h2">Your marketplace, from the inside.</h2>
+    <LaunchMap />
+  </div>
+</section>
+
+<section class="s-white" id="roles">
+  <div class="wrap">
+    <p class="kicker">Who does what</p>
+    <h2 class="h2">You grow it. We power it.</h2>
+    <div class="resp">
+      <div><h3>You</h3><ul><li>Your brand and your infrastructure</li><li>Merchants and borrowers in your market</li><li>Day-to-day running of the marketplace</li></ul></div>
+      <div><h3>SOMAYAJI TechSERV</h3><ul><li>The OrangeFINNEX platform</li><li>Set-up, configuration and integrations</li><li>Training for your team</li><li>Updates and technical support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-grey" id="who">
+  <div class="wrap">
+    <p class="kicker">Who it suits</p>
+    <h2 class="h2">For organisations people already trust.</h2>
+    <div class="lc c3">
+      <div class="bar"><h3>Fintechs and technology firms</h3><p>Add a lending marketplace to what you offer today.</p></div>
+      <div class="bar"><h3>Merchant and dealer networks</h3><p>Help your members sell more by offering finance to their customers.</p></div>
+      <div class="bar"><h3>DSA and distribution businesses</h3><p>Move from passing on leads to running your own digital platform.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" id="steps">
+  <div class="wrap">
+    <p class="kicker">Getting there</p>
+    <h2 class="h2">Five steps to launch.</h2>
+    <ol class="flow">
+      <li><div><h3>Plan</h3><span class="who">Together</span></div><p>We agree your loan products, modules, brand and responsibilities.</p></li>
+      <li><div><h3>Install</h3><span class="who">SOMAYAJI TechSERV</span></div><p>We set up OrangeFINNEX on your infrastructure and connect the APIs you need.</p></li>
+      <li><div><h3>Connect lenders</h3><span class="who">Together</span></div><p>Lenders join, and their rules are set up for routing.</p></li>
+      <li><div><h3>Onboard merchants</h3><span class="who">You</span></div><p>Your team brings merchants and agents on board, using the digital onboarding we provide.</p></li>
+      <li><div><h3>Go live and grow</h3><span class="who">You, with our support</span></div><p>You promote the marketplace to borrowers and expand it. We keep the technology running and up to date.</p></li>
+    </ol>
+    <p class="note disclaimer">{site.disclaimer}</p>
+  </div>
+</section>
+<Faq items={faqs} />
+<Cta title="Ready to run your own" em="marketplace?" text="Tell us about your market, your network and the loans you have in mind." buttons={[{ label: 'Start a conversation', href: '/partner/become-a-partner/#launch' }, { label: 'All ways to partner', href: '/partner/' }]} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

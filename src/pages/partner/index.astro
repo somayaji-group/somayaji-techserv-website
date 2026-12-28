@@ -1,0 +1,63 @@
+---
+// Partner > Partner with us.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import LaunchMap from '../../components/LaunchMap.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+const faqs = [
+  { q: 'What is the difference between launching a marketplace and joining the network?', a: 'If you launch, you run OrangeFINNEX as your own marketplace, on your infrastructure and under your brand. If you join, you take part in a marketplace that already runs, as a lender, merchant or DSA.' },
+  { q: 'Can we partner in more than one way?', a: 'Yes. For example, a lender can join the network and also use OrangeFINNEX for its own digital lending.' },
+  { q: 'We want to partner on OrangeSUITE. Where do we apply?', a: 'SOMAYAJI FinTECH looks after OrangeSUITE partnerships. If you apply here, we will pass your details to the right team with your agreement.' },
+];
+---
+<Base fullTitle="Partner with SOMAYAJI TechSERV | OrangeFINNEX" description="Launch OrangeFINNEX as your own lending marketplace, or join the network as a lender, merchant, DSA or technology partner.">
+<div class="lt">
+<PageHero eyebrow="Partner with us" title="Your market." line2="Our technology."
+  sub="Run your own digital lending marketplace on OrangeFINNEX, or join the network as a lender, merchant or DSA."
+  buttons={[{ label: 'Become a partner', href: '/partner/become-a-partner/' }, { label: 'Launch your own marketplace', href: '/partner/launch-your-marketplace/' }]} />
+
+<section class="s-dark ts-glow" id="launch">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">Launch your own marketplace</p><h2 class="h2">OrangeFINNEX, running as your business.</h2></div>
+      <div>
+        <p class="body">You know your market. We have the lending technology. Put the two together and launch a digital lending marketplace without building the platform from scratch.</p>
+        <p class="body">It runs on your infrastructure and carries your brand. You build the network of merchants and borrowers, and regulated lenders provide the credit.</p>
+        <div class="hero-ctas"><a class="btn btn-orange" href="/partner/launch-your-marketplace/">See how it works</a></div>
+      </div>
+    </div>
+    <LaunchMap />
+  </div>
+</section>
+
+<section class="s-grey" id="network">
+  <div class="wrap">
+    <p class="kicker">Join the network</p>
+    <h2 class="h2">Or take your place in the marketplace.</h2>
+    <div class="lc c4">
+      <a class="bar" href="/partner/become-a-partner/#lender"><h3>Lenders</h3><p>Banks, NBFCs and MFIs that want new borrowers and wider reach.</p><ul><li>Applications that fit your policy</li><li>Four engagement models</li></ul><span class="more"><span>Join as a lender</span></span></a>
+      <a class="bar" href="/partner/become-a-partner/#merchant"><h3>Merchants</h3><p>Shops, dealers and online sellers that want to offer finance.</p><ul><li>Several lenders at checkout</li><li>No separate integrations</li></ul><span class="more"><span>Join as a merchant</span></span></a>
+      <a class="bar" href="/partner/become-a-partner/#dsa"><h3>DSAs and agents</h3><p>Loan agents who want more lenders for each customer.</p><ul><li>Submit a case once</li><li>Track every case</li></ul><span class="more"><span>Join as a DSA</span></span></a>
+      <a class="bar" href="/partner/become-a-partner/#technology"><h3>Technology partners</h3><p>KYC, data, payment and infrastructure providers.</p><ul><li>Connect through APIs</li><li>Become part of live journeys</li></ul><span class="more"><span>Join as a technology partner</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" id="how">
+  <div class="wrap">
+    <p class="kicker">How partnership works</p>
+    <h2 class="h2">From first call to go-live.</h2>
+    <ol class="seq n4">
+      <li><h3>Apply</h3><p>Tell us about your organisation and how you would like to work with us.</p></li>
+      <li><h3>Talk</h3><p>We agree the partnership model, scope and responsibilities.</p></li>
+      <li><h3>Set up</h3><p>Configuration, integrations, training and a named contact.</p></li>
+      <li><h3>Go live</h3><p>You start with your first live cases, with our team alongside.</p></li>
+    </ol>
+  </div>
+</section>
+<Faq items={faqs} />
+<Cta title="Let's build it" em="together." text="Tell us about your market and we will find the right way to work together." buttons={[{ label: 'Become a partner', href: '/partner/become-a-partner/' }, { label: 'Contact us', href: '/contact/' }]} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

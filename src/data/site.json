@@ -1,10 +1,10 @@
 {
   "siteKey": "techserv",
   "name": "SOMAYAJI TechSERV",
-  "legalName": "[PLACEHOLDER: legal entity name, e.g. SOMAYAJI TechSERV Pvt. Ltd.]",
-  "tagline": "Services and the OrangeFINNEX marketplace.",
-  "description": "SOMAYAJI TechSERV, a SOMAYAJI Group company, delivers digital lending services and runs OrangeFINNEX, the multi-lender marketplace that connects banks, NBFCs and fintech lenders with merchants, DSAs and borrowers.",
-  "footerBrief": "SOMAYAJI TechSERV: digital lending services and the OrangeFINNEX marketplace. A SOMAYAJI Group company, Bengaluru.",
+  "legalName": "SOMAYAJI TechSERV India Pvt. Ltd.",
+  "tagline": "One application. Many lenders.",
+  "description": "SOMAYAJI TechSERV runs OrangeFINNEX, a digital lending platform and marketplace that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs.",
+  "footerBrief": "SOMAYAJI TechSERV is the company behind OrangeFINNEX, the digital lending platform and marketplace. Founded in Bengaluru in 2013. A SOMAYAJI Group company.",
   "cin": "[PLACEHOLDER: CIN]",
   "contact": {
     "email": "cbt@somayaji-group.com",
@@ -20,34 +20,87 @@
     "linkedin": "",
     "youtube": "https://www.youtube.com/@somayajigroup9834"
   },
-  "certifications": [
-    {
-      "name": "ISO 27001:2022",
-      "text": "Information security"
-    },
-    {
-      "name": "ISO 9001:2015",
-      "text": "Quality management"
-    },
-    {
-      "name": "CMMI Level 3",
-      "text": "Process maturity"
-    }
-  ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
     },
     {
+      "label": "OrangeFINNEX",
+      "title": "One application. Many lenders.",
+      "text": "The digital lending platform and marketplace that connects credit demand with credit supply.",
+      "button": {
+        "label": "Request a demo",
+        "href": "/contact/#orangefinnex"
+      },
+      "links": [
+        {
+          "label": "Platform overview",
+          "desc": "What it is and how it is built",
+          "href": "/orangefinnex/"
+        },
+        {
+          "label": "How it works",
+          "desc": "One loan, from enquiry to payout",
+          "href": "/orangefinnex/how-it-works/"
+        },
+        {
+          "label": "Who it is for",
+          "desc": "Borrowers, merchants, DSAs and lenders",
+          "href": "/orangefinnex/who-it-is-for/"
+        },
+        {
+          "label": "Models for lenders",
+          "desc": "Four ways to plug in",
+          "href": "/orangefinnex/#models"
+        }
+      ]
+    },
+    {
+      "label": "Partner",
+      "title": "Your marketplace. Our technology.",
+      "text": "Launch OrangeFINNEX on your own infrastructure, or join the network.",
+      "button": {
+        "label": "Become a partner",
+        "href": "/partner/become-a-partner/"
+      },
+      "links": [
+        {
+          "label": "Partner with us",
+          "desc": "All the ways to work together",
+          "href": "/partner/"
+        },
+        {
+          "label": "Launch your own marketplace",
+          "desc": "OrangeFINNEX on your infrastructure",
+          "href": "/partner/launch-your-marketplace/"
+        },
+        {
+          "label": "Join the network",
+          "desc": "For lenders, merchants and DSAs",
+          "href": "/partner/#network"
+        },
+        {
+          "label": "Become a partner",
+          "desc": "Apply in a few minutes",
+          "href": "/partner/become-a-partner/"
+        }
+      ]
+    },
+    {
       "label": "About",
-      "title": "Services that move credit.",
-      "text": "A SOMAYAJI Group company for lending services and marketplaces.",
+      "title": "Connecting finance since 2013.",
+      "text": "From banking systems integration to a marketplace for credit.",
       "links": [
         {
           "label": "Who we are",
-          "desc": "Our story, vision and values",
+          "desc": "What TechSERV does",
           "href": "/about/"
+        },
+        {
+          "label": "Our journey",
+          "desc": "From Technolabs to TechSERV",
+          "href": "/about/#journey"
         },
         {
           "label": "SOMAYAJI Group",
@@ -57,57 +110,54 @@
         },
         {
           "label": "SOMAYAJI FinTECH",
-          "desc": "Technology and solutions",
-          "href": "https://somayaji-fintech.com/",
+          "desc": "Our technology company",
+          "href": "https://www.somayaji-fintech.com/",
           "external": true
         }
       ]
     },
     {
-      "label": "Services",
-      "title": "Lending services, end to end.",
-      "text": "We help lenders reach borrowers and lend digitally.",
-      "links": [
-        {
-          "label": "Digital lending",
-          "desc": "Launch and scale digital loans",
-          "href": "/services/digital-lending/"
-        },
-        {
-          "label": "OrangeFINNEX marketplace",
-          "desc": "Credit through partners and merchants",
-          "href": "/services/digital-marketplace/"
-        }
-      ]
-    },
-    {
       "label": "Contact",
-      "title": "Let's put credit where it is needed.",
-      "text": "Our team responds personally.",
-      "links": [
-        {
-          "label": "Contact us",
-          "desc": "Enquiries and demos",
-          "href": "/contact/"
-        },
-        {
-          "label": "Become a partner",
-          "desc": "Join the OrangeFINNEX network",
-          "href": "/contact/become-a-partner/"
-        }
-      ]
+      "href": "/contact/"
     }
   ],
   "home": {
-    "heroEyebrow": "SOMAYAJI TechSERV · A SOMAYAJI Group company",
-    "heroTitle": "Credit that reaches people",
-    "heroTitleLine2": "where they already are.",
-    "heroText": "[PLACEHOLDER: 2–3 lines about TechSERV.] We deliver digital lending services and run OrangeFINNEX, the marketplace that connects lenders with merchants, DSAs and borrowers."
+    "heroEyebrow": "OrangeFINNEX, the digital lending marketplace",
+    "heroTitle": "One application.",
+    "heroTitleLine2": "Many lenders.",
+    "heroText": "SOMAYAJI TechSERV runs OrangeFINNEX, the platform that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs, so credit reaches people the moment they need it.",
+    "stats": [
+      {
+        "value": "2013",
+        "label": "the year our company was founded"
+      },
+      {
+        "value": "6 modules",
+        "label": "in one connected credit flow"
+      },
+      {
+        "value": "100+",
+        "label": "API integrations"
+      },
+      {
+        "value": "4 models",
+        "label": "for lenders to plug in"
+      }
+    ],
+    "group": {
+      "kicker": "Part of the SOMAYAJI Group",
+      "title": "One group. Four specialist companies.",
+      "text": "TechSERV works alongside sister companies in technology, regulatory technology and branding. SOMAYAJI FinTECH builds the platforms. TechSERV brings the market together on them.",
+      "thisCompany": "The services and marketplace company of the group, and home of OrangeFINNEX."
+    }
   },
   "about": {
-    "story": "[PLACEHOLDER: TechSERV's story: when it started, what it does, and how it works with the rest of SOMAYAJI Group.]",
-    "vision": "[PLACEHOLDER: vision]",
-    "mission": "[PLACEHOLDER: mission]",
+    "story": [
+      "SOMAYAJI TechSERV is the services and marketplace company of the SOMAYAJI Group. We run OrangeFINNEX, a digital lending platform that brings borrowers, merchants, DSAs and lenders together.",
+      "We started in Bengaluru in 2013 as SOMAYAJI Technolabs, helping banks put technology to work. That experience shapes how we build a marketplace: around the way lenders really operate."
+    ],
+    "vision": "To connect borrowers, merchants, DSAs and financial institutions on one intelligent and scalable credit infrastructure.",
+    "mission": "To give lenders and partners the technology to offer credit simply, transparently and with the customer's consent.",
     "values": [
       {
         "title": "Institutional discipline",
@@ -125,6 +175,60 @@
         "title": "Long-term thinking",
         "text": "We design for decades, not quarters."
       }
+    ],
+    "timeline": [
+      {
+        "year": "2013",
+        "title": "Founded as SOMAYAJI Technolabs",
+        "text": "SOMAYAJI Technolabs India Pvt. Ltd. starts in Bengaluru as an IT services company."
+      },
+      {
+        "year": "2013 onwards",
+        "title": "Putting banks on better systems",
+        "text": "Systems integration, implementation and support: core banking, anti-money laundering, self-service kiosks, ATMs, cash recyclers and reconciliation."
+      },
+      {
+        "year": "2017 – 2018",
+        "title": "Noticed by the industry",
+        "text": "CIO TechOutlook profiles SOMAYAJI Technolabs for its work in financial services technology."
+      },
+      {
+        "year": "2021",
+        "title": "FinTECH joins the group",
+        "text": "SOMAYAJI FinTECH is set up to build the group's own banking and lending platforms."
+      },
+      {
+        "year": "Today",
+        "title": "SOMAYAJI TechSERV",
+        "text": "With a new name and a new focus, we run OrangeFINNEX, the marketplace for credit."
+      }
     ]
-  }
+  },
+  "principles": [
+    "Consent-driven",
+    "API-first",
+    "Modular"
+  ],
+  "parent": {
+    "name": "SOMAYAJI Group",
+    "url": "https://somayaji-group.com/"
+  },
+  "groupCompanies": [
+    {
+      "name": "SOMAYAJI FinTECH",
+      "url": "https://www.somayaji-fintech.com/",
+      "description": "The technology arm of the group. Builds OrangeSUITE for banks and financial institutions."
+    },
+    {
+      "name": "SOMAYAJI RegTECH",
+      "url": "https://somayaji-group.com/services/regtech/",
+      "description": "Regulatory and legal technology, with OrangeLEGAL at its heart."
+    },
+    {
+      "name": "SOMAYAJI Creatives",
+      "url": "https://somayaji-group.com/services/branding/",
+      "description": "Branding and films for institutions and enterprises."
+    }
+  ],
+  "disclaimer": "OrangeFINNEX is a technology platform only. It does not lend money or take credit decisions. Lending decisions, underwriting, capital and collections stay with the participating regulated institutions."
 }

@@ -1,69 +1,215 @@
 ---
-// Home page. Hero text comes from "home" in src/data/site.json; the rest is written below.
+// Home page. Hero text, figures and the group section come from src/data/site.json;
+// the other sections are written here. Interactive parts run from /js/inner.js and /js/finnex.js.
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Cta from '../components/Cta.astro';
 import site from '../data/site.json';
+import NetworkDial from '../components/NetworkDial.astro';
+import LenderMatch from '../components/LenderMatch.astro';
+import LaunchMap from '../components/LaunchMap.astro';
+import Icon from '../components/Icon.astro';
+// Version tag so browsers fetch the latest home page stylesheet after each change.
+const v = (process.env.GITHUB_SHA || String(Date.now())).slice(0, 12);
 const h = site.home;
-const title = 'SOMAYAJI TechSERV | Digital lending services and the OrangeFINNEX marketplace';
+const url = 'https://www.somayaji-techserv.com/';
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization',
-  name: site.name, url: 'https://somayaji-techserv.com/', description: site.description,
-  parentOrganization: { '@type': 'Organization', name: 'SOMAYAJI Group', url: 'https://somayaji-group.com/' },
+  name: site.legalName, alternateName: site.name, url, logo: url + 'favicon-192.png',
+  description: site.description, foundingDate: '2013',
+  parentOrganization: { '@type': 'Organization', name: site.parent.name },
+  address: { '@type': 'PostalAddress', streetAddress: site.contact.addressLines[0], addressLocality: 'Bengaluru', postalCode: '560001', addressCountry: 'IN' },
   email: site.contact.email,
 };
-const services = [
-  { title: 'Digital lending', text: 'Take retail, MSME and agri lending fully digital, from the first enquiry to the final recovery.', href: '/services/digital-lending/' },
-  { title: 'OrangeFINNEX marketplace', text: 'A multi-lender marketplace that connects lenders with merchants, DSAs and borrowers.', href: '/services/digital-marketplace/' },
-  { title: 'Become a partner', text: 'Lenders, DSAs and merchants can join the OrangeFINNEX network.', href: '/contact/become-a-partner/' },
+const faqs = [
+  { q: 'What is OrangeFINNEX?', a: 'OrangeFINNEX is a digital lending platform and marketplace. It connects borrowers, merchants and DSAs with banks, NBFCs and MFIs, so one application can reach several lenders.' },
+  { q: 'Does SOMAYAJI TechSERV lend money?', a: 'No. We provide the technology. Lending decisions, underwriting, capital and collections stay with the participating regulated institutions.' },
+  { q: 'Can we run OrangeFINNEX as our own marketplace?', a: 'Yes. Partners can set up OrangeFINNEX on their own infrastructure and offer it under their own brand. We provide the technology, set-up, training and support.' },
+  { q: 'Can we use only part of the platform?', a: 'Yes. Each module can be used on its own or together with the others. Lenders can also choose from four engagement models.' },
+  { q: 'Can I apply for a loan on this website?', a: 'No. Loans are requested through merchants, agents and partners on the network. This website explains the platform for customers, lenders and partners.' },
 ];
-const serve = [
-  { title: 'Banks', text: 'New customers without new branches.' },
-  { title: 'NBFCs', text: 'Wider distribution and faster lending.' },
-  { title: 'Fintech lenders', text: 'Plug in through APIs.' },
-  { title: 'Merchants and DSAs', text: 'Offer credit to your customers.' },
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const sides = [
+  { id: 'borrowers', tab: 'Borrowers', h: 'Compare offers, then choose.', p: 'Apply once at a shop, with an agent or online, and see what different lenders can offer.', a: ['Applying to one lender at a time', 'Filling in the same details again', 'Terms that are hard to compare'], b: ['One application, several lenders', 'Digital KYC with fewer documents', 'Offers side by side, data shared only with consent'] },
+  { id: 'merchants', tab: 'Merchants', h: 'Offer credit at the counter.', p: 'Let customers buy today and pay over time, without building lending technology of your own.', a: ['Tie-ups with only one or two lenders', 'Customers leaving to arrange finance', 'Separate systems for each lender'], b: ['Many lenders on one platform', 'Credit offered at the moment of purchase', 'No separate integrations to manage'] },
+  { id: 'dsas', tab: 'DSAs', h: 'Submit once, follow everything.', p: 'Bring your customers to several lenders and see where each case stands.', a: ['The same file sent to many lenders', 'Status chased by phone', 'Paper that goes missing'], b: ['One submission for matching lenders', 'Every case tracked in one place', 'Documents stored with the application'] },
+  { id: 'lenders', tab: 'Lenders', h: 'New borrowers, without new branches.', p: 'Banks, NBFCs and MFIs receive applications that fit their policy, already verified if they wish.', a: ['High cost to find each borrower', 'Incomplete or unsuitable leads', 'Heavy spending on lending IT'], b: ['Applications routed by your rules', 'KYC, bureau and duplicate checks ready', 'Four ways to plug in, using only what you need'] },
 ];
 ---
-<Base fullTitle={title}>
+<Base>
 <script type="application/ld+json" is:inline set:html={JSON.stringify(org)}></script>
-<div class="lt">
-<PageHero eyebrow={h.heroEyebrow} title={h.heroTitle} line2={h.heroTitleLine2} sub={h.heroText}
-  buttons={[{ label: 'Talk to us', href: '/contact/' }, { label: 'Become a partner', href: '/contact/become-a-partner/' }]} />
-
-<section class="s-white" id="services">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faq)}></script>
+<link rel="stylesheet" href={`/home.css?v=${v}`} />
+<div class="hopt hopt3 hopt5 hopt6 ts-home">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <p class="kicker">What we do</p>
-    <h2 class="h2">Services that move credit.</h2>
-    <div class="cards">
-      {services.map((s) => <a class="card" href={s.href}><h3>{s.title}</h3><p>{s.text}</p><span class="link"><span>Find out more</span></span></a>)}
-    </div>
-  </div>
-</section>
-
-<section class="s-grey" id="who">
-  <div class="wrap">
-    <p class="kicker">Who we serve</p>
-    <h2 class="h2">Built for lenders and the partners who bring them borrowers.</h2>
-    <div class="lc c4">
-      {serve.map((s) => <div class="bar"><h3>{s.title}</h3><p>{s.text}</p></div>)}
-    </div>
-    <p class="micro x-mt24">OrangeFINNEX is a technology platform only. It does not lend money or take credit decisions. Lending decisions, underwriting, capital and collections stay with the participating regulated institutions.</p>
-  </div>
-</section>
-
-<section class="s-white" id="group">
-  <div class="wrap">
-    <div class="split">
-      <div><p class="kicker">Part of SOMAYAJI Group</p><h2 class="h2">One group, one standard of care.</h2></div>
+    <div class="hero-grid">
       <div>
-        <p class="body">SOMAYAJI TechSERV is a company of SOMAYAJI Group, founded in Bengaluru in 2013. We work with SOMAYAJI FinTECH, which builds the OrangeSUITE platform, so lenders get technology and services from one team.</p>
-        <p class="body"><a href="https://somayaji-group.com/" rel="noopener">Visit SOMAYAJI Group ↗</a> · <a href="https://somayaji-fintech.com/" rel="noopener">Visit SOMAYAJI FinTECH ↗</a></p>
+        <p class="hero-eyebrow">{h.heroEyebrow}</p>
+        <h1 id="hero-title">{h.heroTitle} <span class="line2">{h.heroTitleLine2}</span></h1>
+        <p class="sub">{h.heroText}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a>
+          <a class="btn btn-ghost-light" href="/partner/launch-your-marketplace/">Launch your own marketplace</a>
+        </div>
+      </div>
+      <NetworkDial tiles />
+    </div>
+    <div class="trust"><ul>{h.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}</ul></div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="belief" aria-labelledby="belief-title">
+  <div class="wrap">
+    <div class="belief-grid">
+      <div>
+        <p class="kicker">Why it matters</p>
+        <h2 class="big" id="belief-title">Credit is out there. Reaching it is hard.</h2>
+        <p class="lede">Lenders want good borrowers. Borrowers want fair choices. Between them sit repeated forms, separate systems and long waits.</p>
+      </div>
+      <ul class="pains">
+        <li><Icon name="person" /><div><strong>Borrowers see one lender at a time</strong><span>Slow onboarding, unclear pricing and few options.</span></div></li>
+        <li><Icon name="shop" /><div><strong>Merchants lose the sale</strong><span>No easy way to offer finance from several lenders.</span></div></li>
+        <li><Icon name="bank" /><div><strong>Lenders pay too much to grow</strong><span>High sourcing costs, uneven leads and scattered integrations.</span></div></li>
+      </ul>
+    </div>
+    <div class="answer">
+      <p><b>Our answer:</b> one marketplace where demand meets supply, and every step is digital.</p>
+      <a class="btn btn-orange" href="/orangefinnex/how-it-works/">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- LENDER ROUTING ILLUSTRATION -->
+<section class="match" id="match" aria-labelledby="match-title">
+  <div class="wrap">
+    <p class="kicker">Try it</p>
+    <h2 class="h2" id="match-title">Watch one application find its lenders.</h2>
+    <p class="lede">Change the loan and see how rule-based routing works. Applications go only to lenders whose policy they fit, and only with consent.</p>
+    <LenderMatch />
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <p class="kicker">Inside OrangeFINNEX</p>
+    <h2 class="h2" id="journey-title">Follow a loan from enquiry to payout.</h2>
+    <p class="lede">Seven stages on one platform. Select a stage to see what happens.</p>
+    <ol class="steps" role="tablist" aria-label="Credit journey stages"><span class="bar" aria-hidden="true"></span></ol>
+    <div class="step-detail" aria-live="polite">
+      <div><div class="mod" id="sd-mod"></div><div class="modline" id="sd-line"></div></div>
+      <div><p class="what" id="sd-what"></p><ul id="sd-list"></ul></div>
+    </div>
+    <p class="ts-more"><a class="link" href="/orangefinnex/how-it-works/">See the full flow</a></p>
+  </div>
+</section>
+
+<!-- WHO IT IS FOR -->
+<section class="serve" aria-labelledby="serve-title">
+  <div class="wrap">
+    <p class="kicker">Who it is for</p>
+    <h2 class="h2" id="serve-title">Value on every side of the loan.</h2>
+    <div class="tabs" role="tablist" aria-label="Who OrangeFINNEX is for">
+      {sides.map((s, i) => <button class="tab" role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`s-${s.id}`} id={`st-${s.id}`} tabindex={i === 0 ? undefined : -1}>{s.tab}</button>)}
+    </div>
+    {sides.map((s, i) => (
+      <div class="serve-panel" id={`s-${s.id}`} role="tabpanel" aria-labelledby={`st-${s.id}`} hidden={i !== 0}>
+        <div class="sp-intro"><h3>{s.h}</h3><p>{s.p}</p><a class="link" href={`/orangefinnex/who-it-is-for/#${s.id}`}>More for {s.tab === 'DSAs' ? s.tab : s.tab.toLowerCase()}</a></div>
+        <div class="sp-col"><h4>Today</h4><ul>{s.a.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="sp-col"><h4>With OrangeFINNEX</h4><ul>{s.b.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section class="launch" id="partner" aria-labelledby="launch-title">
+  <div class="wrap">
+    <div class="launch-head">
+      <div>
+        <p class="kicker">Partner with us</p>
+        <h2 class="h2" id="launch-title">Launch your own lending marketplace.</h2>
+      </div>
+      <div>
+        <p class="lede">Set up OrangeFINNEX on your infrastructure, under your brand. You onboard the merchants and reach the borrowers. We provide the technology behind it.</p>
+        <div class="hero-ctas"><a class="btn btn-orange" href="/partner/launch-your-marketplace/">See how it works</a><a class="btn btn-ghost-light" href="/partner/">All ways to partner</a></div>
       </div>
     </div>
+    <LaunchMap />
   </div>
 </section>
 
-<Cta title="Let's put credit where it is" em="needed." text="Tell us what you want to achieve. Our team responds personally." />
+<!-- INTEGRATIONS -->
+<section class="integrate" aria-labelledby="int-title">
+  <div class="wrap">
+    <p class="kicker">Integrations</p>
+    <h2 class="h2" id="int-title">Plugged into India's digital rails.</h2>
+    <p class="lede">OrangeFINNEX is API-first. It connects to identity, credit and payment services, and to the systems lenders already use.</p>
+    <div class="int-grid">
+      <div class="int big"><div><strong>100+</strong><p>API integrations, including Digital India services.</p></div><a class="link" href="/orangefinnex/#architecture">See the architecture</a></div>
+      <div class="int"><h3>Identity and KYC</h3><ul><li>Aadhaar</li><li>PAN</li><li>eKYC</li><li>CKYC</li></ul></div>
+      <div class="int"><h3>Credit checks</h3><ul><li>Credit bureaus</li><li>GST</li><li>Bank statements</li></ul></div>
+      <div class="int"><h3>Platform payments</h3><ul><li>UPI</li><li>NetBanking</li><li>Cards</li><li>Auto-debit</li></ul></div>
+      <div class="int"><h3>Lender systems</h3><ul><li>Core banking</li><li>Loan origination</li><li>Loan management</li></ul></div>
+      <div class="int"><h3>Built in from the start</h3><ul><li>Customer consent</li><li>Audit trail</li><li>Role-based access</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="kicker">Since 2013</p>
+    <h2 class="h2" id="why-title">We learned banking from the inside.</h2>
+    <div class="ts-shift">
+      <div><h3>Then: SOMAYAJI Technolabs</h3><p>We integrated and supported the systems banks run on, from core banking to self-service kiosks and reconciliation.</p></div>
+      <i aria-hidden="true"></i>
+      <div class="now"><h3>Now: SOMAYAJI TechSERV</h3><p>We connect those same institutions with borrowers, merchants and partners through OrangeFINNEX.</p></div>
+    </div>
+    <p class="ts-more"><a class="link" href="/about/#journey">Read our journey</a></p>
+  </div>
+</section>
+
+<!-- SOMAYAJI GROUP: text and links come from src/data/site.json -->
+<section class="group" id="group" aria-labelledby="group-title">
+  <div class="wrap group-grid">
+    <div class="group-intro">
+      <p class="kicker">{h.group.kicker}</p>
+      <h2 class="h2" id="group-title">{h.group.title}</h2>
+      <p class="lede">{h.group.text}</p>
+      <a class="group-home" href={site.parent.url} target="_blank" rel="noopener"><img src="/images/somayaji-group-logo.png" alt={site.parent.name} width="210" height="42" /><span>Visit {site.parent.name} ↗</span></a>
+    </div>
+    <ul class="companies">
+      <li class="co here"><span class="co-tag">You are here</span><h3>{site.name}</h3><p>{h.group.thisCompany}</p></li>
+      {site.groupCompanies.map((g) => <li class="co"><a href={g.url} target="_blank" rel="noopener"><h3>{g.name}</h3><p>{g.description}</p><span class="co-link">Visit site ↗</span></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div><p class="kicker">Questions</p><h2 class="h2" id="faq-title">What people ask us first.</h2></div>
+    <div>{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}<span class="pm" aria-hidden="true">+</span></summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta" aria-labelledby="cta-title">
+  <div class="wrap"><div class="cta-panel"><div class="cta-globe"><img class="globe-still" src="/images/globe.png" alt="" width="363" height="353" /></div><div class="cta-grid">
+    <div>
+      <h2 id="cta-title">Let's put credit within <em>reach.</em></h2>
+      <p>See OrangeFINNEX with your own products, merchants or lending policy in mind.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-orange" href="/contact/">Request a demo</a>
+      <a class="btn btn-ghost-light" href="/partner/become-a-partner/">Become a partner</a>
+    </div>
+  </div></div></div>
+</section>
 </div>
-<script src="/js/inner.js" is:inline defer></script>
+<script is:inline src={`/js/inner.js?v=${v}`} defer></script>
+<script is:inline src={`/js/finnex.js?v=${v}`} defer></script>
+<script is:inline src={`/js/globe.js?v=${v}`} defer></script>
 </Base>

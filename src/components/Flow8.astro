@@ -1,0 +1,17 @@
+---
+// End-to-end transaction flow in eight steps (from the OrangeFINNEX presentation).
+import Icon from './Icon.astro';
+const steps = [
+  ['shop', 'Visit', 'A customer visits a merchant or digital agent.'],
+  ['ask', 'Request', 'The customer chooses to pay with credit.'],
+  ['lead', 'Capture', 'OrangeLEAD Hub records the request.'],
+  ['id', 'Verify', 'OrangeEMBARK completes KYC, checks and consent.'],
+  ['route', 'Route', 'OrangeLOS sends it to matching lenders.'],
+  ['choose', 'Decide', 'The customer picks an offer and the lender approves or declines.'],
+  ['money', 'Pay out', 'The lender releases the money to the customer or merchant.'],
+  ['docs', 'File', 'OrangeECM keeps documents and the audit trail.'],
+];
+---
+<ol class="fl8">
+  {steps.map(([i, t, d], k) => <li class={`f${k + 1}`}><span class="fl8-i"><Icon name={i} size={36} /></span><h3><small>{k + 1}</small>{t}</h3><p>{d}</p></li>)}
+</ol>

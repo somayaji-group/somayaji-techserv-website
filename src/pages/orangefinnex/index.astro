@@ -1,0 +1,103 @@
+---
+// OrangeFINNEX > Platform overview. Keep the OrangeFINNEX disclaimer on this page.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import NetworkDial from '../../components/NetworkDial.astro';
+import Architecture from '../../components/Architecture.astro';
+import StackViz from '../../components/StackViz.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+// Who runs each step in each engagement model: 1 = OrangeFINNEX platform, 0 = the lender.
+const matrix: [string, number[]][] = [
+  ['Finding and qualifying leads', [1, 1, 1, 1]],
+  ['KYC, bureau and duplicate checks', [0, 1, 1, 1]],
+  ['Origination workflow', [0, 0, 1, 1]],
+  ['Document management', [0, 0, 1, 1]],
+  ["Lender's own leads on the same system", [0, 0, 0, 1]],
+  ['Credit decision and funds', [0, 0, 0, 0]],
+];
+const faqs = [
+  { q: 'Is OrangeFINNEX a lender?', a: 'No. It is a technology platform. Participating regulated institutions make every credit decision and provide the funds.' },
+  { q: 'Do we have to replace our loan origination system?', a: 'No. You can receive leads into your own system, use ours for part of the journey, or make OrangeLOS your main system.' },
+  { q: 'Which loans can it support?', a: 'Retail, MSME, agri and microfinance loans, each set up with its own rules, documents and approvals.' },
+  { q: 'Where can it be deployed?', a: 'In the cloud, on your own premises or as a mix of both. Partners can also run it on their own infrastructure under their own brand.' },
+];
+---
+<Base fullTitle="OrangeFINNEX | Digital Lending Platform and Marketplace" description="OrangeFINNEX is a multi-lender digital lending platform: lead capture, KYC, lender routing, disbursement, documents and billing in six connected modules.">
+<div class="lt">
+<PageHero eyebrow="OrangeFINNEX" title="A marketplace and a lending platform" line2="in one."
+  sub="OrangeFINNEX brings credit demand and credit supply together, and runs the digital journey between them."
+  buttons={[{ label: 'Request a demo', href: '/contact/#orangefinnex' }, { label: 'See how it works', href: '/orangefinnex/how-it-works/' }]}>
+  <NetworkDial />
+</PageHero>
+
+<section class="s-white" id="what">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">What it is</p><h2 class="h2">The bridge between borrowers and lenders.</h2></div>
+      <div>
+        <p class="body">Most loan marketplaces stop at the lead. OrangeFINNEX carries on. The same platform verifies the customer, routes the application, brings offers back, connects the payout and keeps the records.</p>
+        <p class="body">It is made of six modules. Use one, use several, or run them all as a complete digital lending platform.</p>
+        <p class="note disclaimer">{site.disclaimer}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-grey" id="modules">
+  <div class="wrap">
+    <p class="kicker">The modules</p>
+    <h2 class="h2">Six layers. One credit flow.</h2>
+    <p class="lede">Select a layer to see what it does.</p>
+    <StackViz />
+  </div>
+</section>
+
+<section class="s-dark ts-glow" id="architecture">
+  <div class="wrap">
+    <p class="kicker">Architecture</p>
+    <h2 class="h2">How the pieces fit together.</h2>
+    <Architecture />
+  </div>
+</section>
+
+<section class="s-white" id="models">
+  <div class="wrap">
+    <p class="kicker">Models for lenders</p>
+    <h2 class="h2">Plug in where you want.</h2>
+    <p class="lede">Four engagement models. Start small and move up when you are ready.</p>
+    <div class="stairs">
+      <div class="st1"><span>Model A</span><h3>Lead only</h3><p>We send qualified leads. You onboard and process.</p></div>
+      <div class="st2"><span>Model B</span><h3>Lead and onboarding</h3><p>We run KYC, bureau and duplicate checks. You underwrite.</p></div>
+      <div class="st3"><span>Model C</span><h3>Full origination</h3><p>We run the workflow and documents. You decide and disburse.</p></div>
+      <div class="st4"><span>Model D</span><h3>Complete platform</h3><p>OrangeLOS becomes your main system, for marketplace and own leads.</p></div>
+    </div>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Who runs each step in each model">
+      <table class="mx">
+        <thead><tr><th scope="col">Who runs each step</th>{['A', 'B', 'C', 'D'].map((m) => <th scope="col">Model {m}</th>)}</tr></thead>
+        <tbody>{matrix.map(([t, r]) => <tr><th scope="row">{t}</th>{r.map((x) => <td><span class={x ? 'who-p' : 'who-l'}>{x ? 'Platform' : 'Lender'}</span></td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <div class="fitrow"><p>MFIs and smaller lenders get a full digital lending system without heavy IT investment.</p><div class="b"><a class="btn btn-black" href="/partner/become-a-partner/#lender">Join as a lender</a></div></div>
+  </div>
+</section>
+
+<section class="s-grad" id="trust">
+  <div class="wrap">
+    <p class="kicker">Built for a regulated business</p>
+    <h2 class="h2">Care taken at every step.</h2>
+    <div class="lc c4">
+      <div><h3>Lending guidelines</h3><p>Designed around the RBI digital lending guidelines.</p></div>
+      <div><h3>Data protection</h3><p>Designed with the Digital Personal Data Protection Act in mind.</p></div>
+      <div><h3>Customer consent</h3><p>Consent is recorded before customer data is shared with a lender.</p></div>
+      <div><h3>Audit trail</h3><p>Documents and decisions stay on record, ready for review.</p></div>
+    </div>
+  </div>
+</section>
+<Faq items={faqs} />
+<Cta title="See your lending on" em="OrangeFINNEX." text="Tell us about your products and policy, and we will show you the model that fits." buttons={[{ label: 'Request a demo', href: '/contact/#orangefinnex' }, { label: 'Launch your own marketplace', href: '/partner/launch-your-marketplace/' }]} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+<script src="/js/finnex.js" is:inline defer></script>
+</Base>

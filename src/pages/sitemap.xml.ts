@@ -6,7 +6,7 @@ const pages = import.meta.glob('./**/*.astro', { eager: false });
 export const GET: APIRoute = ({ site }) => {
   const urls = Object.keys(pages)
     .map((p) => p.replace(/^\.\//, '').replace(/\.astro$/, ''))
-    .filter((p) => p !== '404')
+    .filter((p) => p !== '404' && !p.startsWith('services/') && p !== 'contact/become-a-partner') // old addresses that redirect
     .map((p) => (p === 'index' ? '' : p.replace(/\/index$/, '') + '/'))
     .sort()
     .map((p) => `  <url><loc>${new URL('/' + p, site).href}</loc></url>`)

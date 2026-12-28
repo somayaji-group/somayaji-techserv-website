@@ -1,0 +1,85 @@
+---
+// Partner > Become a partner.
+// Do not change the form's action or the name, email, phone and consent field names.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import FormHidden from '../../components/FormHidden.astro';
+const title = 'Become a Partner | SOMAYAJI TechSERV';
+const description = 'Apply to launch your own marketplace on OrangeFINNEX, or join the network as a lender, merchant, DSA or technology partner.';
+// key: used by links such as /partner/become-a-partner/#launch to pre-select an option
+const types = [
+  { key: 'launch', t: 'Launch our own marketplace' },
+  { key: 'lender', t: 'Join as a lender' },
+  { key: 'merchant', t: 'Join as a merchant' },
+  { key: 'dsa', t: 'Join as a DSA' },
+  { key: 'technology', t: 'Technology partner' },
+  { key: 'other', t: 'Something else' },
+];
+const faqs = [
+  { q: 'Is there a fee to apply?', a: 'No. Applying is free. Commercial terms depend on the partnership model and are agreed with you before onboarding.' },
+  { q: 'How long does onboarding take?', a: 'It depends on the partnership model and the checks needed. We give you a clear plan after the first conversation.' },
+  { q: 'Does OrangeFINNEX lend money?', a: 'No. It is a technology platform only. Lending decisions, underwriting, capital and collections stay with the participating regulated institutions.' },
+];
+---
+<Base fullTitle={title} description={description}>
+<div class="lt">
+<PageHero crumb="Partner" crumbHref="/partner/" eyebrow="Become a partner" title="Tell us how you" line2="want to work together."
+  sub="Launch your own marketplace or join the network. Fill in the short form and our partnerships team will get in touch." />
+
+<section class="s-grey" id="apply">
+  <div class="wrap">
+    <div class="formwrap">
+      <div>
+        <p class="kicker">Apply</p>
+        <h2 class="h2">Three steps to partnership.</h2>
+        <ol class="chal x-47c857">
+          <li><span><b>Apply.</b> Fill in the short form.</span></li>
+          <li><span><b>Talk.</b> We assess fit and agree the partnership model with you.</span></li>
+          <li><span><b>Onboard.</b> We set you up and go live.</span></li>
+        </ol>
+        <p class="note">OrangeFINNEX is a technology platform only, operated by SOMAYAJI TechSERV. Lending decisions, underwriting, capital and collections stay with the participating institutions.</p>
+      </div>
+      <form action="/api/contact" class="fc x-eeb223" data-form="partner" data-subject="Partnership" method="post" novalidate="">
+        <h2>Partner application</h2>
+        <FormHidden />
+        <div class="x-be2540"><span class="x-2e5190">I want to</span>
+          <div class="pills">
+            {types.map((x, i) => <label><input data-key={x.key} data-label="Partnership type" data-text={x.t} name="partnership_type" required={i === 0} type="radio" value={x.t} /><span>{x.t}</span></label>)}
+          </div>
+        </div>
+        <div class="row2">
+          <label>Organisation name<input data-label="Organisation name" name="organisation_name" required="" type="text" /></label>
+          <label>City<input data-label="City" name="city" required="" type="text" /></label>
+        </div>
+        <label>Your name<input autocomplete="name" name="name" required="" type="text" /></label>
+        <div class="row2">
+          <label>Work email<input autocomplete="email" name="email" required="" type="email" /></label>
+          <label>Phone<input autocomplete="tel" name="phone" required="" type="tel" /></label>
+        </div>
+        <label>Tell us about your organisation and plans <span class="opt">(optional)</span><textarea data-label="Message" name="message"></textarea></label>
+        <label class="chk"><input name="consent" required="" type="checkbox" value="1" /><span>I agree that SOMAYAJI TechSERV may contact me about this application, in line with the <a class="x-358d69" href="/privacy/">Privacy policy</a>.</span></label>
+        <button class="btn btn-orange" type="submit">Apply to partner</button>
+        <p class="msg f-ok" hidden="" role="status">Thank you. Your application is with our partnerships team, and we'll be in touch.</p>
+        <p class="msg f-err" hidden="" role="alert">Some details are missing. Check the highlighted fields and try again.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="s-white" id="next">
+  <div class="wrap">
+    <p class="kicker">What happens next</p>
+    <h2 class="h2">From application to go-live.</h2>
+    <ol class="seq n4">
+      <li><h3>Acknowledgement</h3><p>We confirm your application, usually the same working day.</p></li>
+      <li><h3>First conversation</h3><p>Our partnerships team learns about your business and goals.</p></li>
+      <li><h3>Proposal</h3><p>We agree the partnership model, commercial terms and the checks needed.</p></li>
+      <li><h3>Onboarding</h3><p>Access, documentation, training and your first live cases.</p></li>
+    </ol>
+  </div>
+</section>
+
+<Faq items={faqs} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

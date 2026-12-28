@@ -1,0 +1,67 @@
+---
+// OrangeFINNEX > How it works.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Flow8 from '../../components/Flow8.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+const cols = ['Enquire', 'Verify', 'Route', 'Compare', 'Approve', 'Disburse', 'Record'];
+// One text per stage; empty means that person or system does nothing at that stage.
+const lanes: [string, string[]][] = [
+  ['Borrower', ['Asks for credit', 'Gives consent and KYC details', '', 'Compares offers and picks one', '', 'Receives the money or the goods', '']],
+  ['Merchant or DSA', ['Starts the request', 'Helps with details', '', '', 'Sees the status', 'Is paid, where the loan is for a purchase', '']],
+  ['OrangeFINNEX', ['Captures the request', 'Runs digital checks', 'Applies rules and routes', 'Shows the offers', 'Passes on the decision', 'Connects the payout', 'Files documents and audit trail']],
+  ['Lender', ['', '', 'Receives matching applications', 'Makes an offer', 'Approves or declines', 'Releases the funds', 'Services the loan']],
+];
+const faqs = [
+  { q: 'Who decides if a loan is approved?', a: 'The lender. OrangeFINNEX routes the application and carries the decision back. It does not approve or decline loans.' },
+  { q: 'Is customer data sent to every lender?', a: 'No. An application goes only to lenders whose policy it fits, and only after the customer gives consent.' },
+  { q: 'What does the customer need to do?', a: 'Give consent, complete digital KYC, and choose the offer they prefer. The merchant or agent can help them through it.' },
+  { q: 'How is the loan paid out?', a: 'The lender releases the funds. OrangeFINNEX connects the payout to the customer or merchant and records it. Platform billing through OrangePAY is separate.' },
+];
+---
+<Base fullTitle="How OrangeFINNEX Works | SOMAYAJI TechSERV" description="Follow one loan application through OrangeFINNEX: capture, KYC, lender routing, offers, approval, disbursement and records.">
+<div class="lt">
+<PageHero crumb="OrangeFINNEX" crumbHref="/orangefinnex/" eyebrow="How it works" title="One loan," line2="start to finish."
+  sub="A customer asks for credit at a shop. Here is everything that happens next, and who does it." />
+
+<section class="s-white" id="flow">
+  <div class="wrap">
+    <p class="kicker">The flow</p>
+    <h2 class="h2">Eight steps, one unbroken line.</h2>
+    <Flow8 />
+  </div>
+</section>
+
+<section class="journey s-dark x-7cd40a" id="journey">
+  <div class="wrap">
+    <p class="kicker">Look inside</p>
+    <h2 class="h2">What runs at each stage.</h2>
+    <p class="lede">Select a stage to see the module behind it.</p>
+    <ol aria-label="Credit journey stages" class="steps" role="tablist"><span aria-hidden="true" class="bar"></span></ol>
+    <div aria-live="polite" class="step-detail">
+      <div><div class="mod" id="sd-mod"></div><div class="modline" id="sd-line"></div></div>
+      <div><p class="what" id="sd-what"></p><ul id="sd-list"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-grey" id="roles">
+  <div class="wrap">
+    <p class="kicker">Who does what</p>
+    <h2 class="h2">Everyone has a clear role.</h2>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Who does what at each stage">
+      <table class="lanes">
+        <thead><tr><td></td>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>{lanes.map(([who, r], i) => <tr class={i === 2 ? 'me' : undefined}><th scope="row">{who}</th>{r.map((x) => <td>{x && <span>{x}</span>}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note disclaimer">{site.disclaimer}</p>
+  </div>
+</section>
+<Faq items={faqs} />
+<Cta title="Walk through it with" em="our team." text="We will take you through a live journey, step by step." buttons={[{ label: 'Request a demo', href: '/contact/#orangefinnex' }, { label: 'Who it is for', href: '/orangefinnex/who-it-is-for/' }]} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

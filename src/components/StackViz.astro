@@ -1,0 +1,31 @@
+---
+// The six OrangeFINNEX modules as a stack. Selecting a module lifts its layer (script: /js/finnex.js).
+const mods = [
+  { n: 'LEAD', after: ' Hub', t: 'Brings requests in', d: 'Captures and routes credit requests, and onboards the merchants and partners who send them.' },
+  { n: 'EMBARK', after: '', t: 'Knows the customer', d: 'Aadhaar, PAN, eKYC, AML, credit bureau, consent and duplicate checks in one digital journey.' },
+  { n: 'LOS', after: '', t: 'Finds the right lenders', d: 'A rules engine that organises underwriting steps and routes each application to matching lenders.' },
+  { n: '', after: 'Disbursement layer', t: 'Moves the money', d: 'Connects the lender to the customer or merchant, so approved loans are paid out digitally.' },
+  { n: 'ECM', after: '', t: 'Keeps the record', d: 'Documents, consents and the audit trail, stored together and easy to find.' },
+  { n: 'PAY', after: '', t: 'Handles platform billing', d: 'Fees, subscriptions and settlements for the platform, kept separate from loan disbursement.' },
+];
+const plate = (y: number) => ({ top: `300,${y} 520,${y + 88} 300,${y + 176} 80,${y + 88}`, l: `80,${y + 88} 300,${y + 176} 300,${y + 194} 80,${y + 106}`, r: `300,${y + 176} 520,${y + 88} 520,${y + 106} 300,${y + 194}` });
+---
+<div class="stk" id="stk">
+  <svg viewBox="40 0 520 600" aria-hidden="true">
+    <path class="stk-beam" d="M300 90V500" />
+    {mods.map((_, i) => 5 - i).map((i) => { const p = plate(12 + i * 74); return (
+      <g class={i === 0 ? 'plate on' : 'plate'} data-i={i}>
+        <polygon class="pl" points={p.l} /><polygon class="pr" points={p.r} /><polygon class="pt" points={p.top} />
+        <text x="300" y={12 + i * 74 + 98} text-anchor="middle">{i + 1}</text>
+      </g>
+    ); })}
+  </svg>
+  <ol class="stk-list">
+    {mods.map((m, i) => (
+      <li><button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span class="n">{i + 1}</span>
+        <span><strong class="brand">{m.n && <>Orange<b>{m.n}</b></>}{m.after}</strong><em>{m.t}</em><span class="d">{m.d}</span></span>
+      </button></li>
+    ))}
+  </ol>
+</div>
