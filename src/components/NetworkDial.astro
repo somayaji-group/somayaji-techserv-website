@@ -15,7 +15,7 @@ const back = ys.map((y) => `M508 ${y}C410 ${y} 480 300 436 300`);
 const home = 'M164 300C120 300 190 110 92 110';
 ---
 <div class="orbit-wrap">
-  <div class="orbit net" data-stage="0" role="img" aria-label="Borrowers, merchants and DSAs send one application to OrangeFINNEX, which routes it to banks, NBFCs and MFIs. Offers come back to the borrower.">
+  <div class="orbit net" data-stage="0" role="img" aria-label="A loan request comes from a borrower directly, from a merchant such as a shop, or from a DSA, who is a loan agent. OrangeFINNEX routes it to the lenders: banks, NBFCs and MFIs. Offers come back to the borrower.">
     <svg viewBox="0 0 600 600" aria-hidden="true">
       <circle class="net-halo" cx="300" cy="300" r="190" />
       <g class="o-ticks">{ticks.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke-width={t.big ? 2.6 : 1.5} />)}</g>
@@ -29,8 +29,9 @@ const home = 'M164 300C120 300 190 110 92 110';
     </svg>
     <div class="net-core" aria-hidden="true"><strong class="brand">Orange<b>FINNEX</b></strong><span class="net-say">Built to bridge credit</span></div>
     <div aria-hidden="true">
-      <span class="nn l1">Borrowers</span><span class="nn l2">Merchants</span><span class="nn l3">DSAs</span>
-      <span class="nn r1">Banks</span><span class="nn r2">NBFCs</span><span class="nn r3">MFIs</span>
+      <p class="net-h hl">Who brings the request</p><p class="net-h hr">Who gives the loan</p>
+      <span class="nn l1">Borrowers<small>apply directly</small></span><span class="nn l2">Merchants<small>shops, dealers</small></span><span class="nn l3">DSAs<small>loan agents</small></span>
+      <span class="nn r1">Banks<small>lenders</small></span><span class="nn r2">NBFCs<small>lenders</small></span><span class="nn r3">MFIs<small>lenders</small></span>
     </div>
   </div>
   {tiles && (

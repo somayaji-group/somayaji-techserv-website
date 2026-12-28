@@ -29,8 +29,8 @@ const faqs = [
 const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const sides = [
   { id: 'borrowers', tab: 'Borrowers', h: 'Compare offers, then choose.', p: 'Apply once at a shop, with an agent or online, and see what different lenders can offer.', a: ['Applying to one lender at a time', 'Filling in the same details again', 'Terms that are hard to compare'], b: ['One application, several lenders', 'Digital KYC with fewer documents', 'Offers side by side, data shared only with consent'] },
-  { id: 'merchants', tab: 'Merchants', h: 'Offer credit at the counter.', p: 'Let customers buy today and pay over time, without building lending technology of your own.', a: ['Tie-ups with only one or two lenders', 'Customers leaving to arrange finance', 'Separate systems for each lender'], b: ['Many lenders on one platform', 'Credit offered at the moment of purchase', 'No separate integrations to manage'] },
-  { id: 'dsas', tab: 'DSAs', h: 'Submit once, follow everything.', p: 'Bring your customers to several lenders and see where each case stands.', a: ['The same file sent to many lenders', 'Status chased by phone', 'Paper that goes missing'], b: ['One submission for matching lenders', 'Every case tracked in one place', 'Documents stored with the application'] },
+  { id: 'merchants', tab: 'Merchants', more: 'merchants', h: 'Do not lose a sale over payment.', p: 'Merchants are shops, dealers and service providers. They do not lend. They help their customers buy on finance.', eg: 'A customer wants a ₹60,000 refrigerator but cannot pay it all today. The shop submits one application, and the customer picks from the offers that come back.', a: ['A tie-up with one or two lenders', 'If they say no, the sale is lost', 'A separate process for each lender'], b: ['Several lenders can respond to one application', 'The customer chooses, the lender pays', 'More sales, with no lending system to build'] },
+  { id: 'dsas', tab: 'Loan agents (DSAs)', more: 'DSAs', h: 'One file. Many lenders.', p: 'A DSA, or Direct Selling Agent, is a loan agent. DSAs do not lend. They find borrowers and submit their applications.', eg: 'A customer needs a ₹5 lakh business loan. The agent submits the case once, and it goes to the lenders whose policy it fits.', a: ['The same file sent to each lender', 'Follow-up with every lender separately', 'Paper that goes missing'], b: ['One submission reaches matching lenders', 'Every case tracked in one place', 'A better chance of finding a lender that fits'] },
   { id: 'lenders', tab: 'Lenders', h: 'New borrowers, without new branches.', p: 'Banks, NBFCs and MFIs receive applications that fit their policy, already verified if they wish.', a: ['High cost to find each borrower', 'Incomplete or unsuitable leads', 'Heavy spending on lending IT'], b: ['Applications routed by your rules', 'KYC, bureau and duplicate checks ready', 'Four ways to plug in, using only what you need'] },
 ];
 ---
@@ -115,7 +115,7 @@ const sides = [
     </div>
     {sides.map((s, i) => (
       <div class="serve-panel" id={`s-${s.id}`} role="tabpanel" aria-labelledby={`st-${s.id}`} hidden={i !== 0}>
-        <div class="sp-intro"><h3>{s.h}</h3><p>{s.p}</p><a class="link" href={`/orangefinnex/who-it-is-for/#${s.id}`}>More for {s.tab === 'DSAs' ? s.tab : s.tab.toLowerCase()}</a></div>
+        <div class="sp-intro"><h3>{s.h}</h3><p>{s.p}</p>{s.eg && <p class="sp-eg"><b>Example:</b> {s.eg}</p>}<a class="link" href={`/orangefinnex/who-it-is-for/#${s.id}`}>More for {s.more ?? s.tab.toLowerCase()}</a></div>
         <div class="sp-col"><h4>Today</h4><ul>{s.a.map((x) => <li>{x}</li>)}</ul></div>
         <div class="sp-col"><h4>With OrangeFINNEX</h4><ul>{s.b.map((x) => <li>{x}</li>)}</ul></div>
       </div>
