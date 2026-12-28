@@ -1,5 +1,5 @@
 ---
-// About > Who we are. Story, timeline, vision, mission and values come from "about" in src/data/site.json.
+// About > Who we are. Story, vision, mission and values come from "about" in src/data/site.json.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
@@ -23,14 +23,6 @@ const shift = [
       <div><p class="kicker">In brief</p><h2 class="h2">The company behind OrangeFINNEX.</h2></div>
       <div>{a.story.map((p) => <p class="body">{p}</p>)}</div>
     </div>
-  </div>
-</section>
-
-<section class="s-dark ts-glow" id="journey">
-  <div class="wrap">
-    <p class="kicker">Our journey</p>
-    <h2 class="h2">From Technolabs to TechSERV.</h2>
-    <ol class="tl">{a.timeline.map((t) => <li><span class="yr">{t.year}</span><h3>{t.title}</h3><p>{t.text}</p></li>)}</ol>
   </div>
 </section>
 

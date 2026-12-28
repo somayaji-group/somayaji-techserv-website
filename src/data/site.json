@@ -5,7 +5,6 @@
   "tagline": "One application. Many lenders.",
   "description": "SOMAYAJI TechSERV runs OrangeFINNEX, a digital lending platform and marketplace that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs.",
   "footerBrief": "SOMAYAJI TechSERV is the company behind OrangeFINNEX, the digital lending platform and marketplace. Founded in Bengaluru in 2013. A SOMAYAJI Group company.",
-  "cin": "[PLACEHOLDER: CIN]",
   "contact": {
     "email": "cbt@somayaji-group.com",
     "phone": "+91 73497 45581–85",
@@ -98,11 +97,6 @@
           "href": "/about/"
         },
         {
-          "label": "Our journey",
-          "desc": "From Technolabs to TechSERV",
-          "href": "/about/#journey"
-        },
-        {
           "label": "SOMAYAJI Group",
           "desc": "Our parent group",
           "href": "https://somayaji-group.com/",
@@ -174,33 +168,6 @@
       {
         "title": "Long-term thinking",
         "text": "We design for decades, not quarters."
-      }
-    ],
-    "timeline": [
-      {
-        "year": "2013",
-        "title": "Founded as SOMAYAJI Technolabs",
-        "text": "SOMAYAJI Technolabs India Pvt. Ltd. starts in Bengaluru as an IT services company."
-      },
-      {
-        "year": "2013 onwards",
-        "title": "Putting banks on better systems",
-        "text": "Systems integration, implementation and support: core banking, anti-money laundering, self-service kiosks, ATMs, cash recyclers and reconciliation."
-      },
-      {
-        "year": "2017 – 2018",
-        "title": "Noticed by the industry",
-        "text": "CIO TechOutlook profiles SOMAYAJI Technolabs for its work in financial services technology."
-      },
-      {
-        "year": "2021",
-        "title": "FinTECH joins the group",
-        "text": "SOMAYAJI FinTECH is set up to build the group's own banking and lending platforms."
-      },
-      {
-        "year": "Today",
-        "title": "SOMAYAJI TechSERV",
-        "text": "With a new name and a new focus, we run OrangeFINNEX, the marketplace for credit."
       }
     ]
   },

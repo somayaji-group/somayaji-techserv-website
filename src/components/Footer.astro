@@ -5,7 +5,6 @@ import site from '../data/site.json';
 const year = new Date().getFullYear();
 const c = site.contact;
 const ownerName = site.legalName.includes('PLACEHOLDER') ? site.name : site.legalName.replace(/\.$/, '');
-const showCin = !site.cin.includes('PLACEHOLDER');
 ---
 <footer class="foot">
   <div class="wrap">
@@ -17,7 +16,7 @@ const showCin = !site.cin.includes('PLACEHOLDER');
       </div>
       <div><h4>OrangeFINNEX</h4><ul><li><a href="/orangefinnex/">Platform overview</a></li><li><a href="/orangefinnex/how-it-works/">How it works</a></li><li><a href="/orangefinnex/who-it-is-for/">Who it is for</a></li></ul></div>
       <div><h4>Partner</h4><ul><li><a href="/partner/">Partner with us</a></li><li><a href="/partner/launch-your-marketplace/">Launch your own marketplace</a></li><li><a href="/partner/become-a-partner/">Become a partner</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/about/">Who we are</a></li><li><a href="/about/#journey">Our journey</a></li><li><a href="/contact/">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about/">Who we are</a></li><li><a href="/contact/">Contact us</a></li></ul></div>
       <div><h4>{site.parent.name}</h4><ul><li><a href={site.parent.url} rel="noopener">{site.parent.name} ↗</a></li>{site.groupCompanies.map((g) => <li><a href={g.url} rel="noopener">{g.name} ↗</a></li>)}</ul></div>
     </div>
     <div class="foot-mid">
@@ -27,7 +26,7 @@ const showCin = !site.cin.includes('PLACEHOLDER');
     </div>
     <p class="foot-disc">{site.disclaimer}</p>
     <div class="foot-bottom">
-      <span>© {year} {ownerName}. All rights reserved.{showCin && <> CIN: {site.cin}</>}</span>
+      <span>© {year} {ownerName}. All rights reserved.</span>
       <nav class="foot-legal" aria-label="Legal"><a href="/terms/">Terms of use</a><a href="/privacy/">Privacy policy</a><a href="/sitemap/">Sitemap</a></nav>
     </div>
   </div>
