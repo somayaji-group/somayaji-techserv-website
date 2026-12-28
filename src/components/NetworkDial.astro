@@ -1,0 +1,43 @@
+---
+// Animated picture of the marketplace: demand on the left, lenders on the right, OrangeFINNEX in the middle.
+// With tiles (home page) it steps through three stages; the script is /js/finnex.js.
+interface Props { tiles?: boolean; }
+const { tiles = false } = Astro.props;
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const a = (i * 5 * Math.PI) / 180, big = i % 6 === 0, r1 = big ? 150 : 156, r2 = big ? 170 : 164;
+  const f = (n: number) => n.toFixed(1);
+  return { x1: f(300 + r1 * Math.cos(a)), y1: f(300 + r1 * Math.sin(a)), x2: f(300 + r2 * Math.cos(a)), y2: f(300 + r2 * Math.sin(a)), big };
+});
+const ys = [110, 300, 490];
+const left = ys.map((y) => `M92 ${y}C190 ${y} 120 300 164 300`);
+const right = ys.map((y) => `M436 300C480 300 410 ${y} 508 ${y}`);
+const back = ys.map((y) => `M508 ${y}C410 ${y} 480 300 436 300`);
+const home = 'M164 300C120 300 190 110 92 110';
+---
+<div class="orbit-wrap">
+  <div class="orbit net" data-stage="0" role="img" aria-label="A loan request comes from a borrower directly, from a merchant such as a shop, or from a DSA, who is a loan agent. OrangeFINNEX routes it to the lenders: banks, NBFCs and MFIs. Offers come back to the borrower.">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="net-halo" cx="300" cy="300" r="190" />
+      <g class="o-ticks">{ticks.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke-width={t.big ? 2.6 : 1.5} />)}</g>
+      <circle class="net-ring" cx="300" cy="300" r="136" />
+      <g class="o-dash"><circle cx="300" cy="300" r="122" fill="none" stroke="#fd871b" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" /></g>
+      {left.map((d) => <path class="wire wl" d={d} />)}
+      {right.map((d) => <path class="wire wr" d={d} />)}
+      <g class="pk pk-in">{left.map((d, i) => <circle r="6"><animateMotion dur="2.4s" begin={`${-0.8 * i}s`} repeatCount="indefinite" path={d} /></circle>)}</g>
+      <g class="pk pk-out">{right.map((d, i) => <circle r="6"><animateMotion dur="2.4s" begin={`${-0.3 * i}s`} repeatCount="indefinite" path={d} /></circle>)}</g>
+      <g class="pk pk-back">{back.map((d, i) => <rect x="-9" y="-6" width="18" height="12" rx="3"><animateMotion dur="2.4s" begin={`${-0.7 * i}s`} repeatCount="indefinite" path={d} /></rect>)}<rect x="-9" y="-6" width="18" height="12" rx="3"><animateMotion dur="2.4s" repeatCount="indefinite" path={home} /></rect></g>
+    </svg>
+    <div class="net-core" aria-hidden="true"><strong class="brand">Orange<b>FINNEX</b></strong><span class="net-say">Built to bridge credit</span></div>
+    <div aria-hidden="true">
+      <span class="nn l1">Borrowers<small>apply directly</small></span><span class="nn l2">Merchants<small>shops, dealers</small></span><span class="nn l3">DSAs<small>loan agents</small></span>
+      <span class="nn r1">Banks<small>lenders</small></span><span class="nn r2">NBFCs<small>lenders</small></span><span class="nn r3">MFIs<small>lenders</small></span>
+    </div>
+  </div>
+  {tiles && (
+    <div class="sol-tiles" role="group" aria-label="How OrangeFINNEX works">
+      <button class="sol" type="button" data-stage="0" aria-pressed="true"><strong>1. Apply once</strong><em>One request, from any channel</em><i class="sol-bar"></i></button>
+      <button class="sol" type="button" data-stage="1" aria-pressed="false"><strong>2. Get matched</strong><em>Routed to lenders whose policy fits</em><i class="sol-bar"></i></button>
+      <button class="sol" type="button" data-stage="2" aria-pressed="false"><strong>3. Choose</strong><em>Offers come back to compare</em><i class="sol-bar"></i></button>
+    </div>
+  )}
+</div>

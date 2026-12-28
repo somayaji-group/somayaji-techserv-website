@@ -5,42 +5,53 @@ import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const a = site.about;
-const title = 'About SOMAYAJI TechSERV | A SOMAYAJI Group company';
+const shift = [
+  ['Integrating core banking systems', 'Connecting lenders to one marketplace through APIs'],
+  ['Kiosks and ATMs for self-service banking', 'Digital journeys where customers apply for credit themselves'],
+  ['Anti-money laundering systems', 'KYC, AML and consent built into every application'],
+  ['Reconciliation and support services', 'Audit trails, platform billing and partner support'],
+];
 ---
-<Base fullTitle={title}>
+<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV began in Bengaluru in 2013 as SOMAYAJI Technolabs. Today it runs OrangeFINNEX, a digital lending platform and marketplace.">
 <div class="lt">
-<PageHero eyebrow="Who we are" title="Services that" line2="move credit."
-  sub="Digital lending services and the OrangeFINNEX marketplace, from a SOMAYAJI Group company."
-  buttons={[{ label: 'Talk to us', href: '/contact/' }]} />
+<PageHero eyebrow="Who we are" title="From banking systems" line2="to a marketplace for credit."
+  sub="Since 2013 we have helped financial institutions put technology to work. Today we connect them with the people who need credit." />
 
 <section class="s-white" id="story">
   <div class="wrap">
     <div class="split">
-      <div><p class="kicker">Our story</p><h2 class="h2">Who we are.</h2></div>
-      <div><p class="body">{a.story}</p></div>
+      <div><p class="kicker">In brief</p><h2 class="h2">The company behind OrangeFINNEX.</h2></div>
+      <div>{a.story.map((p) => <p class="body">{p}</p>)}</div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" id="then-now">
+  <div class="wrap">
+    <p class="kicker">Then and now</p>
+    <h2 class="h2">What we did shaped what we do.</h2>
+    <div class="tn">
+      <div class="tn-h" aria-hidden="true"><b>SOMAYAJI Technolabs</b><i></i><b>SOMAYAJI TechSERV</b></div>
+      {shift.map(([x, y]) => <div class="tn-r"><p><span class="sr">Then: </span>{x}</p><i aria-hidden="true"></i><p><span class="sr">Now: </span>{y}</p></div>)}
     </div>
   </div>
 </section>
 
 <section class="s-grey" id="vision">
-  <div class="wrap">
-    <div class="lc c2">
-      <div class="bar"><h3>Vision</h3><p>{a.vision}</p></div>
-      <div class="bar"><h3>Mission</h3><p>{a.mission}</p></div>
-    </div>
-  </div>
+  <div class="wrap"><div class="vm x-53896a">
+    <div class="panelw o"><p class="kicker ts-w">Vision</p><p class="big">{a.vision}</p></div>
+    <div class="panelw"><p class="kicker">Mission</p><p class="big">{a.mission}</p></div>
+  </div></div>
 </section>
 
 <section class="s-white" id="values">
   <div class="wrap">
     <p class="kicker">Our values</p>
     <h2 class="h2">How we work.</h2>
-    <div class="lc c4">
-      {a.values.map((v) => <div class="bar"><h3>{v.title}</h3><p>{v.text}</p></div>)}
-    </div>
+    <div class="lc c4">{a.values.map((v) => <div class="bar"><h3>{v.title}</h3><p>{v.text}</p></div>)}</div>
+    <div class="fitrow"><p>SOMAYAJI TechSERV is part of the SOMAYAJI Group.</p><div class="b"><a class="btn btn-outline" href={site.parent.url} target="_blank" rel="noopener">Visit SOMAYAJI Group ↗</a></div></div>
   </div>
 </section>
-
 <Cta />
 </div>
 <script src="/js/inner.js" is:inline defer></script>

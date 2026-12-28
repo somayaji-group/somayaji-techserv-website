@@ -1,0 +1,35 @@
+---
+// "See the routing at work": a small illustration of rule-based lender routing.
+// The lenders and their limits are made-up examples. Runs from /js/finnex.js; nothing is sent or saved.
+const loans = [['personal', 'Personal'], ['consumer', 'Shop purchase'], ['business', 'Small business'], ['micro', 'Microfinance']];
+const lenders = [
+  { name: 'Example bank 1', kind: 'Bank', types: 'personal business', min: 100000, max: 5000000, policy: 'Personal and business, ₹1 lakh to ₹50 lakh' },
+  { name: 'Example bank 2', kind: 'Bank', types: 'personal consumer', min: 50000, max: 1500000, policy: 'Personal and shop purchase, ₹50,000 to ₹15 lakh' },
+  { name: 'Example NBFC 1', kind: 'NBFC', types: 'personal consumer', min: 10000, max: 500000, policy: 'Personal and shop purchase, ₹10,000 to ₹5 lakh' },
+  { name: 'Example NBFC 2', kind: 'NBFC', types: 'business', min: 50000, max: 2500000, policy: 'Small business, ₹50,000 to ₹25 lakh' },
+  { name: 'Example MFI', kind: 'MFI', types: 'micro business', min: 10000, max: 200000, policy: 'Microfinance and business, ₹10,000 to ₹2 lakh' },
+];
+---
+<div class="lm" id="lm">
+  <div class="lm-app">
+    <p class="lm-t">One application</p>
+    <fieldset><legend>What is the loan for?</legend>
+      <div class="lm-pills">{loans.map(([v, t], i) => <label><input type="radio" name="lm-type" value={v} checked={i === 0} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <label class="lm-amt" for="lm-amt">How much? <output id="lm-out" for="lm-amt">₹2,00,000</output></label>
+    <input id="lm-amt" type="range" min="0" max="10" step="1" value="4" aria-valuetext="₹2,00,000" />
+    <label class="lm-consent"><input type="checkbox" id="lm-consent" checked /><span><b>Customer has given consent</b>Without it, nothing is shared.</span></label>
+    <p class="lm-sum" id="lm-sum" aria-live="polite">3 of 5 lenders receive this application.</p>
+  </div>
+  <div class="lm-hub" aria-hidden="true"><span class="brand">Orange<b>LOS</b></span><small>Rules and routing</small></div>
+  <ul class="lm-list">
+    {lenders.map((l) => (
+      <li class={l.types.includes('personal') ? 'on' : undefined} data-types={l.types} data-min={l.min} data-max={l.max}>
+        <span class="lm-ic">{l.kind}</span>
+        <div><strong>{l.name}</strong><span>{l.policy}</span></div>
+        <span class="pill lm-st">{l.types.includes('personal') ? 'Receives it' : 'Outside policy'}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="illus">Illustration only. The lenders and limits shown are examples, not real offers. Each lender takes its own credit decision.</p>

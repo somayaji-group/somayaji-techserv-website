@@ -1,0 +1,26 @@
+---
+// "End-to-end transaction flow" from the OrangeFINNEX presentation: the same eight points in the
+// same winding order, with a line of explanation for each. To change a step, edit the list below.
+import Icon from './Icon.astro';
+const steps: { icon: string; brand?: string; title: string; tag?: string; text: string }[] = [
+  { icon: 'shop', title: 'Merchant or digital agent', text: 'A customer approaches a merchant or digital agent on the network.' },
+  { icon: 'ask', title: 'Customer opts for credit', text: 'The customer chooses to finance the purchase or need.' },
+  { icon: 'lead', brand: 'LEAD', title: ' Hub', tag: 'Lead generated', text: 'The request is captured once and tracked from here on.' },
+  { icon: 'id', brand: 'EMBARK', title: '', tag: 'Aadhaar, PAN, eKYC, AML, consent', text: 'The customer is onboarded digitally and gives consent.' },
+  { icon: 'route', brand: 'LOS', title: '', tag: 'Rules and lender routing', text: 'The lead goes to multiple lenders. Offers come back and the customer selects one.' },
+  { icon: 'choose', title: 'Approval or rejection', text: 'The financial institution takes the credit decision.' },
+  { icon: 'money', title: 'Disbursement', text: 'The institution releases the loan to the customer or merchant.' },
+  { icon: 'docs', title: 'Document and compliance management', text: 'Documents are archived and the audit trail is maintained.' },
+];
+---
+<div class="fl8">
+  <div class="fl8-t">
+    <p class="kicker">The flow</p>
+    <h2 class="h2">End-to-end transaction flow.</h2>
+    <p class="lede">One request moves from the merchant to the lender and back, without leaving the platform.</p>
+  </div>
+  <ol>
+    {steps.map((s, k) => <li class={`f${k + 1}`}><span class="fl8-i"><Icon name={s.icon} size={38} /></span><h3 class={s.brand && 'brand'}>{s.brand && <Fragment>Orange<b>{s.brand}</b></Fragment>}{s.title}</h3>{s.tag && <span class="tagline">{s.tag}</span>}<p>{s.text}</p></li>)}
+  </ol>
+</div>
+<div class="fl8-foot"><span>Fully automated</span><span>API-driven</span><span>Scalable</span><span>100+ Digital India APIs</span></div>

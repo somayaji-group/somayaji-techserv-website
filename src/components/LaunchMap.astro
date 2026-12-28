@@ -1,0 +1,25 @@
+---
+// Diagram: OrangeFINNEX running on a partner's own infrastructure.
+import Icon from './Icon.astro';
+const inside = ['OrangeLEAD Hub', 'OrangeEMBARK', 'OrangeLOS', 'Disbursement layer', 'OrangeECM', 'OrangePAY'];
+---
+<div class="lmap" role="img" aria-label="OrangeFINNEX runs on the partner's infrastructure and under the partner's brand. The partner brings merchants and borrowers, regulated lenders join, and SOMAYAJI TechSERV provides the technology and support.">
+  <div class="lmap-row" aria-hidden="true">
+    <div class="lmap-side">
+      <div class="lmap-n"><Icon name="shop" /><b>Merchants</b><span>you onboard</span></div>
+      <div class="lmap-n"><Icon name="person" /><b>Borrowers</b><span>you reach</span></div>
+    </div>
+    <i class="lmap-w"></i>
+    <div class="lmap-box">
+      <p class="lmap-tag"><Icon name="server" size={20} />Your infrastructure, your brand</p>
+      <div class="lmap-core"><strong class="brand">Orange<b>FINNEX</b></strong><ul>{inside.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <i class="lmap-w"></i>
+    <div class="lmap-side">
+      <div class="lmap-n"><Icon name="bank" /><b>Banks and NBFCs</b><span>who lend</span></div>
+      <div class="lmap-n"><Icon name="agent" /><b>MFIs</b><span>who lend</span></div>
+    </div>
+  </div>
+  <i class="lmap-up" aria-hidden="true"></i>
+  <div class="lmap-base" aria-hidden="true"><b>SOMAYAJI TechSERV</b><span>Technology</span><span>Set-up</span><span>Training</span><span>Updates</span><span>Support</span></div>
+</div>

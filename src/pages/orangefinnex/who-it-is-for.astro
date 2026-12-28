@@ -1,0 +1,47 @@
+---
+// OrangeFINNEX > Who it is for. Each group is one entry in the list below.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+const groups = [
+  { id: 'borrowers', icon: 'person', name: 'Borrowers', title: 'One application. Real choice.', text: 'You ask once, at a shop, through an agent or online. Lenders whose policy fits can respond, and you decide.', path: ['Ask for credit', 'Verify digitally', 'Compare offers', 'Choose a lender'],
+    gains: [['See more than one offer', 'Compare terms from different lenders before you commit.'], ['Less paperwork', 'Digital KYC replaces repeated forms and photocopies.'], ['Your data, your consent', 'Details are shared only after you agree.']] },
+  { id: 'merchants', icon: 'shop', name: 'Merchants', title: 'Turn "I\'ll think about it" into a sale.', text: 'Offer finance from several lenders at your counter or checkout. The platform handles KYC, consent and lender connections.', path: ['Join the network', 'Offer credit', 'Customer picks a lender', 'You get paid'],
+    gains: [['Many lenders, one platform', 'No separate tie-up or integration for each lender.'], ['Larger purchases', 'Customers can spread the cost over time.'], ['Less to manage', 'The journey, checks and documents are handled digitally.']] },
+  { id: 'dsas', icon: 'agent', name: 'DSAs and partners', title: 'More lenders for every customer.', text: 'Submit a case once and let the rules find the matching lenders, instead of sending the same file to each one.', path: ['Add a customer', 'Submit once', 'Track the case', 'Close it'],
+    gains: [['Wider reach', 'Your customer can be considered by several lenders.'], ['Clear status', 'Follow every case from one place.'], ['Organised records', 'Documents stay with the application.']] },
+  { id: 'lenders', icon: 'bank', name: 'Banks and NBFCs', title: 'Grow the book, not the branch count.', text: 'Receive applications that match your policy, with as much of the processing done as you want. Your credit decision always stays yours.', path: ['Set your rules', 'Receive matches', 'Decide', 'Disburse'],
+    gains: [['Better-fitting leads', 'Your rules filter applications before they arrive.'], ['Lower IT spend', 'Pay for what you use instead of building it all.'], ['New regions', 'Reach borrowers through merchants and partners.']] },
+  { id: 'mfis', icon: 'money', name: 'MFIs and smaller lenders', title: 'Enterprise lending tools, without the enterprise bill.', text: 'Get a complete digital lending system from day one. Process your own field leads and marketplace leads together.', path: ['Set up products', 'Bring field leads', 'Add marketplace leads', 'Scale'],
+    gains: [['No heavy investment', 'Start with a subscription, not a large IT project.'], ['One system for all leads', 'Field and marketplace applications follow one process.'], ['Room to grow', 'Add products and locations as demand rises.']] },
+];
+---
+<Base fullTitle="Who OrangeFINNEX Is For | Borrowers, Merchants, DSAs and Lenders" description="What OrangeFINNEX offers borrowers, merchants, DSAs, banks, NBFCs, MFIs and smaller lenders.">
+<div class="lt">
+<PageHero crumb="OrangeFINNEX" crumbHref="/orangefinnex/" eyebrow="Who it is for" title="Everyone in the loan" line2="gains something."
+  sub="A marketplace works only when each side is better off. Find your side below." />
+<section class="s-white ts-jump">
+  <div class="wrap"><ul>{groups.map((g) => <li><a href={`#${g.id}`}><Icon name={g.icon} size={36} /><b>{g.name}</b></a></li>)}</ul></div>
+</section>
+{groups.map((g, i) => (
+  <section class={i % 2 ? 's-white' : 's-grey'} id={g.id}>
+    <div class="wrap ts-seg">
+      <div class="ts-seg-l">
+        <p class="kicker">{g.name}</p>
+        <h2 class="h2">{g.title}</h2>
+        <p class="body">{g.text}</p>
+      </div>
+      <div class="ts-seg-r">
+        <ol class="ts-path">{g.path.map((x) => <li><span>{x}</span></li>)}</ol>
+        <dl>{g.gains.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+))}
+<section class="s-white ts-tight"><div class="wrap"><p class="note disclaimer">{site.disclaimer}</p></div></section>
+<Cta title="Find your place on" em="the network." text="Lenders, merchants and DSAs can apply to join OrangeFINNEX." buttons={[{ label: 'Become a partner', href: '/partner/become-a-partner/' }, { label: 'Contact us', href: '/contact/' }]} />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

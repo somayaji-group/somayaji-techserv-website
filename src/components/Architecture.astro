@@ -1,0 +1,29 @@
+---
+// Platform architecture, from the OrangeFINNEX presentation.
+import Icon from './Icon.astro';
+const core = [['LEAD', ' Hub', 'Requests captured, manually or automatically'], ['EMBARK', '', 'KYC, AML, bureau, duplicates, consent'], ['LOS', '', 'Lender routing and decision support'], ['', 'Disbursement layer', 'Lender to customer or merchant'], ['ECM', '', 'Documents, audit and compliance']];
+---
+<div class="arch">
+  <div class="arch-col">
+    <h3>Demand</h3>
+    <div class="arch-n"><Icon name="person" /><b>Borrowers</b></div>
+    <div class="arch-n"><Icon name="shop" /><b>Merchants</b></div>
+    <div class="arch-n"><Icon name="agent" /><b>DSAs and partners</b></div>
+    <div class="arch-n"><Icon name="ask" /><b>Digital channels</b></div>
+  </div>
+  <i class="arch-w" aria-hidden="true"></i>
+  <div class="arch-core">
+    <h3><span class="brand">Orange<b>FINNEX</b></span></h3>
+    <ol>{core.map(([b, a, t]) => <li><strong class="brand">{b && <>Orange<b>{b}</b></>}{a}</strong><span>{t}</span></li>)}</ol>
+    <p class="arch-pay"><Icon name="pay" size={22} /><span><strong class="brand">Orange<b>PAY</b></strong> Platform billing and settlement, independent of loan disbursement</span></p>
+  </div>
+  <i class="arch-w" aria-hidden="true"></i>
+  <div class="arch-col">
+    <h3>Supply</h3>
+    <div class="arch-n"><Icon name="bank" /><b>Banks</b></div>
+    <div class="arch-n"><Icon name="money" /><b>NBFCs</b></div>
+    <div class="arch-n"><Icon name="agent" /><b>MFIs</b></div>
+    <p class="arch-s">Lenders use their own loan system, ours, or a mix of both.</p>
+  </div>
+  <div class="arch-base"><b>100+ APIs</b><span>Aadhaar</span><span>PAN</span><span>eKYC</span><span>CKYC</span><span>GST</span><span>Credit bureaus</span><span>Bank statements</span><span>UPI</span></div>
+</div>

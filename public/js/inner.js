@@ -1,5 +1,5 @@
 // Inner pages (About, Platform, Partner, Media, Contact, legal pages).
-// Tabs, the OrangeCREDOS loan-journey stepper, blog topic filters and the forms.
+// Tabs, the OrangeFINNEX credit-journey stepper, blog topic filters and the forms.
 // Forms send to the forms API on this server (/api/contact) with its usual field names.
 (function () {
   'use strict';
@@ -28,17 +28,17 @@
     });
   });
 
-  // ---------- OrangeCREDOS: seven-stage loan journey ----------
+  // ---------- OrangeFINNEX: seven-stage credit journey ----------
   var ol = document.querySelector('.journey .steps');
   if (ol) {
     var stages = [
-      ['Attract', 'Orange<b>LEAD</b>', 'From leads to leaps', 'Every enquiry is captured, whichever channel it comes from.', ['Lead management', 'Portal, social and branch enquiries', 'DSA and partner leads']],
-      ['Onboard', 'Orange<b>EMBARK</b> + Orange<b>CKYC</b>', 'Digital onboarding and centralised KYC', 'Customers are verified and onboarded digitally, in minutes.', ['eKYC and CKYC', 'Aadhaar and PAN checks', '100+ verification APIs']],
-      ['Decide', 'Orange<b>LOS</b>', 'Configurable credit and business rules', 'Credit decisions follow your policy, every time.', ['Bank statement analysis', 'Credit bureau checks', 'Underwriting and rule engines']],
-      ['Disburse', 'Orange<b>LOS</b>', 'Sanction to payout', 'Approved loans move to disbursement without paper.', ['Sanction', 'Documentation', 'Disbursement']],
-      ['Manage', 'Orange<b>LMS</b>', 'Transforming the loan journey', 'Every loan is serviced in one place until closure.', ['Loan management', 'Servicing', 'Customer requests']],
-      ['Collect', 'Orange<b>LMS</b>', 'Collections that keep pace', 'Reminders and field teams work from the same live data.', ['Reminders', 'Collections', 'Field collection']],
-      ['Recover', 'Orange<b>LEGAL</b>', 'Recovery, reinvented', 'Overdue accounts move to tracked, compliant legal recovery.', ['Legal recovery', 'Case tracking', 'Compliance']]
+      ['Enquire', 'Orange<b>LEAD</b> Hub', 'The request comes in', 'A customer asks for credit at a shop, through an agent or online. The request is captured once.', ['Merchant, DSA and digital channels', 'Every request tracked', 'Routed to the right journey']],
+      ['Verify', 'Orange<b>EMBARK</b>', 'Digital onboarding', 'The customer gives consent and is verified digitally, without a pile of paper.', ['Aadhaar, PAN and eKYC', 'AML and credit bureau checks', 'Consent and duplicate checks']],
+      ['Route', 'Orange<b>LOS</b>', 'Rules and lender routing', 'The rules engine sends the application to the lenders whose policy it fits.', ['Configurable rules engine', 'Several lenders at once', 'One standard application']],
+      ['Compare', 'Orange<b>LOS</b>', 'Offers in one place', 'Interested lenders respond with offers. The customer sees them side by side and chooses.', ['Offers side by side', 'Clear terms', 'The customer decides']],
+      ['Approve', 'The lender', 'The decision stays with the institution', 'The chosen lender approves or declines under its own credit policy.', ['Lender\u2019s own underwriting', 'Lender\u2019s own policy', 'Every decision recorded']],
+      ['Disburse', 'Disbursement layer', 'From lender to customer', 'The lender releases the money to the customer or the merchant.', ['Lender to customer', 'Lender to merchant', 'Status visible to everyone involved']],
+      ['Record', 'Orange<b>ECM</b>', 'Documents and audit trail', 'Every document, consent and decision is filed, so it can be found and checked later.', ['Central document store', 'Complete audit trail', 'Ready for review']]
     ];
     var bar = ol.querySelector('.bar'), cur = 0, timer = null, n = stages.length;
     stages.forEach(function (s, i) {
@@ -279,13 +279,19 @@
   });
 
   // Contact page: pre-select "I'm interested in" from the link, for example /contact/#white-label
-  var interest = { 'orangeone': 'orangeone', 'orangecredos': 'orangecredos', 'orangefinnex': 'orangefinnex', 'digital-lending': 'orangecredos', 'digital-marketplace': 'orangefinnex', 'partner': 'orangefinnex', 'branding': 'branding', 'consulting': 'consulting', 'white-label': 'white-label', 'other': 'other' };
+  var interest = { 'orangefinnex': 'orangefinnex', 'lender': 'lender', 'launch': 'launch', 'partner': 'launch', 'merchant': 'merchant', 'other': 'other' };
   function preselect() {
     var key = interest[(location.hash || '').slice(1).toLowerCase()];
     if (!key) return;
     var r = document.querySelector('form[data-form="contact"] input[type=radio][value="' + key + '"]');
     if (r) r.checked = true;
   }
-  preselect();
-  window.addEventListener('hashchange', preselect);
+  // Partner form: pre-select the partnership type, for example /partner/become-a-partner/#launch
+  function preselectPartner() {
+    var key = (location.hash || '').slice(1).toLowerCase();
+    var r = /^[a-z-]+$/.test(key) && document.querySelector('form[data-form="partner"] input[type=radio][data-key="' + key + '"]');
+    if (r) r.checked = true;
+  }
+  preselect(); preselectPartner();
+  window.addEventListener('hashchange', function () { preselect(); preselectPartner(); });
 })();
