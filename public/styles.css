@@ -997,8 +997,6 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .nn{border-radius:18px;padding:9px 18px;text-align:center}
 .nn small{display:block;font-size:12.5px;font-weight:600;color:#555;line-height:1.25}
 .nn.r1 small,.nn.r2 small,.nn.r3 small{color:#d6d6d6}
-.net-h{position:absolute;top:3%;transform:translateX(-50%);margin:0;width:116px;text-align:center;font-size:15px;line-height:1.25;font-weight:700;color:#000}
-.net-h.hl{left:12%}.net-h.hr{left:88%}
 .sp-eg{border-left:3px solid #fff;padding-left:14px}
 .nn.r1,.nn.r2,.nn.r3{background:#000;color:#fff;border-color:#000}
 .l1,.l2,.l3{left:12%}.r1,.r2,.r3{left:88%}
@@ -1006,8 +1004,7 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .sol strong{font-size:16px}
 .lhero .orbit-wrap{align-self:center}
 .lhero .orbit{width:min(460px,100%)}
-.lhero .net-h{top:-2%}
-@media (max-width:720px){.nn{font-size:12.5px;padding:6px 9px;border-radius:14px}.nn small{font-size:11px}.net-h{font-size:12.5px;width:84px;top:0}.net-h.hl{left:13%}.net-h.hr{left:87%}.sol strong{font-size:14px}}
+@media (max-width:720px){.nn{font-size:12.5px;padding:6px 9px;border-radius:14px}.nn small{font-size:11px}.sol strong{font-size:14px}}
 
 /* ---- Lender routing illustration ---- */
 .match{background:#fff;color:#000;--white:#000;--black:#fff;--grey:#4d4d4d}
@@ -1156,26 +1153,35 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .who-p{background:var(--orange);color:#fff}.who-l{background:#ececec;color:#333}
 
 /* ---- Eight-step flow ---- */
-.fl8{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);row-gap:56px}
-.fl8 li{position:relative;text-align:center;padding:0 20px}
-.fl8-i{position:relative;z-index:1;width:92px;height:92px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--orange);display:grid;place-items:center;box-shadow:0 14px 30px rgba(253,135,27,.2)}
-.fl8 h3{font-size:22px;margin-top:18px}
-.fl8 h3 small{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#000;color:#fff;font-size:14px;margin-right:8px;vertical-align:3px}
-.fl8 p{font-size:16px;color:#444;line-height:1.5;margin-top:6px}
-.f5{grid-area:2/4}.f6{grid-area:2/3}.f7{grid-area:2/2}.f8{grid-area:2/1}
-.fl8 li:not(.f4):not(.f8)::before{content:"";position:absolute;top:45px;height:3px;width:100%;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 16px);background-size:16px 3px}
-.f1::before,.f2::before,.f3::before{left:50%}
-.f5::before,.f6::before,.f7::before{right:50%}
-.f4::after{content:"";position:absolute;left:50%;top:45px;width:52%;height:calc(100% + 56px);border:3px dashed var(--orange);border-left:0;border-radius:0 90px 90px 0}
-.f4 h3,.f4 p{position:relative}
-.f4 p,.f5 p{padding-right:26px}
+.fl8{--gap:52px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);row-gap:var(--gap)}
+.fl8 ol{display:contents;list-style:none}
+.fl8 li{position:relative;text-align:center;padding:0 22px}
+.fl8 .fl8-t{text-align:left;padding:0 30px 0 0;align-self:center}
+.fl8-t .lede{margin-top:18px}
+.fl8-i{position:relative;z-index:1;width:96px;height:96px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--orange);display:grid;place-items:center;box-shadow:0 14px 30px rgba(253,135,27,.2)}
+.fl8 h3{font-size:21px;line-height:1.25;margin-top:16px}
+.fl8 li p:not(.kicker,.lede){position:relative;font-size:16px;color:#444;line-height:1.5;margin:6px auto 0;max-width:310px}
+.fl8 .tagline{display:block;font-size:14.5px;font-weight:700;color:#b34a05;margin-top:4px}
+.f3{grid-area:2/3}.f4{grid-area:2/2}.f5{grid-area:2/1}.f6{grid-area:3/1}.f7{grid-area:3/2}.f8{grid-area:3/3}
+.f1::before,.f3::before,.f4::before,.f6::before,.f7::before{content:"";position:absolute;top:47px;height:3px;width:100%;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 16px);background-size:16px 3px}
+.f1::before,.f6::before,.f7::before{left:50%}
+.f3::before,.f4::before{right:50%}
+/* the two curves that join the rows */
+.f2::after,.f5::after{content:"";position:absolute;top:47px;width:50%;height:calc(100% + var(--gap));border:3px dashed var(--orange)}
+.f2::after{left:50%;border-left:0;border-radius:0 90px 90px 0}
+.f5::after{right:50%;border-right:0;border-radius:90px 0 0 90px}
+.f2 h3,.f3 h3,.f5 h3,.f6 h3{position:relative}
+.fl8-foot{margin-top:48px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fl8-foot span{background:#fff1e4;border:1px solid var(--orange);border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
 @media (max-width:900px){
 .fl8{grid-template-columns:1fr;row-gap:0}
-.fl8 li{grid-area:auto!important;text-align:left;padding:0 0 32px 92px;min-height:104px}
+.fl8 li{grid-area:auto;text-align:left;padding:0 0 32px 92px;min-height:104px}
+.fl8 .fl8-t{padding:0 0 40px}
 .fl8-i{position:absolute;left:0;top:0;width:68px;height:68px;margin:0}
 .fl8 h3{margin-top:0}
-.f4::after{display:none}
-.fl8 li:not(.f8)::before{left:33px!important;right:auto!important;top:68px!important;width:3px!important;height:calc(100% - 68px)!important;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px)!important;background-size:3px 16px!important;content:"";position:absolute}
+.fl8 li p:not(.kicker,.lede){margin-left:0;max-width:none}
+.f2::after,.f5::after{display:none}
+.fl8 li:not(.f8)::before{content:"";position:absolute;left:33px;right:auto;top:68px;width:3px;height:calc(100% - 68px);background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px);background-size:3px 16px}
 }
 /* ---- Who does what ---- */
 .lanes{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0 10px;table-layout:fixed;font-size:14.5px;line-height:1.4}
@@ -1229,8 +1235,8 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 @keyframes tsUp{to{background-position:0 -16px}}
 @keyframes tsBeam{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:no-preference){
-.lm-hub::before,.lmap-w,.arch-w,.ts-shift>i,.tn-r>i,.ts-path li+li::after,.f1::before,.f2::before,.f3::before{animation:tsRight 1s linear infinite}
-.f5::before,.f6::before,.f7::before{animation:tsLeft 1s linear infinite}
+.lm-hub::before,.lmap-w,.arch-w,.ts-shift>i,.tn-r>i,.ts-path li+li::after,.f1::before,.f6::before,.f7::before{animation:tsRight 1s linear infinite}
+.f3::before,.f4::before{animation:tsLeft 1s linear infinite}
 .lmap-up{animation:tsUp 1s linear infinite}
 .stk-beam{animation:tsBeam 1.200s linear infinite}
 @media (max-width:1080px){.lm-hub::before,.lmap-w,.arch-w{animation-name:tsDown}}

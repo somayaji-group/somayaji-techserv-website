@@ -2,7 +2,6 @@
 // OrangeFINNEX > Who it is for. Each group is one entry in the list below.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import NetworkDial from '../../components/NetworkDial.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
@@ -22,9 +21,7 @@ const groups = [
 <Base fullTitle="Who OrangeFINNEX Is For | Borrowers, Merchants, DSAs and Lenders" description="What OrangeFINNEX offers borrowers, merchants, DSAs, banks, NBFCs, MFIs and smaller lenders.">
 <div class="lt">
 <PageHero crumb="OrangeFINNEX" crumbHref="/orangefinnex/" eyebrow="Who it is for" title="Everyone in the loan" line2="gains something."
-  sub="A marketplace works only when each side is better off. Find your side below.">
-  <NetworkDial />
-</PageHero>
+  sub="A marketplace works only when each side is better off. Find your side below." />
 <section class="s-white ts-jump">
   <div class="wrap"><ul>{groups.map((g) => <li><a href={`#${g.id}`}><Icon name={g.icon} size={36} /><b>{g.name}</b></a></li>)}</ul></div>
 </section>

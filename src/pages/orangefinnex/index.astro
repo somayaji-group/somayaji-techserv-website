@@ -2,7 +2,6 @@
 // OrangeFINNEX > Platform overview. Keep the OrangeFINNEX disclaimer on this page.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import NetworkDial from '../../components/NetworkDial.astro';
 import Architecture from '../../components/Architecture.astro';
 import StackViz from '../../components/StackViz.astro';
 import Faq from '../../components/Faq.astro';
@@ -28,9 +27,7 @@ const faqs = [
 <div class="lt">
 <PageHero eyebrow="OrangeFINNEX" title="A marketplace and a lending platform" line2="in one."
   sub="OrangeFINNEX brings credit demand and credit supply together, and runs the digital journey between them."
-  buttons={[{ label: 'Request a demo', href: '/contact/#orangefinnex' }, { label: 'See how it works', href: '/orangefinnex/how-it-works/' }]}>
-  <NetworkDial />
-</PageHero>
+  buttons={[{ label: 'Request a demo', href: '/contact/#orangefinnex' }, { label: 'See how it works', href: '/orangefinnex/how-it-works/' }]} />
 
 <section class="s-white" id="what">
   <div class="wrap">
