@@ -1,21 +1,21 @@
 ---
-// About > Who we are. Story, vision, mission and values come from "about" in src/data/site.json.
+// About > Who we are. Story, timeline, vision, mission and values come from "about" in src/data/site.json.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const a = site.about;
 const shift = [
-  ['Integrating core banking systems', 'Connecting lenders to one marketplace through APIs'],
-  ['Kiosks and ATMs for self-service banking', 'Digital journeys where customers apply for credit themselves'],
-  ['Anti-money laundering systems', 'KYC, AML and consent built into every application'],
-  ['Reconciliation and support services', 'Audit trails, platform billing and partner support'],
+  ['Connecting a bank\'s applications through APIs', 'Connecting lenders and partners on one platform through APIs'],
+  ['Managing many technology vendors as one partner', 'Bringing many lenders into one marketplace'],
+  ['Digital payments and transaction banking', 'Digital loan journeys, from application to disbursement'],
+  ['Implementation, training and technical support', 'Set-up, training and support for every partner'],
 ];
 ---
-<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV began in Bengaluru in 2013 as SOMAYAJI Technolabs. Today it runs OrangeFINNEX, a digital lending platform and marketplace.">
+<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV has been a system integrator since 2013, first as SOMAYAJI Technolabs. Today it runs OrangeFINNEX, a digital lending platform and marketplace.">
 <div class="lt">
-<PageHero eyebrow="Who we are" title="From banking systems" line2="to a marketplace for credit."
-  sub="Since 2013 we have helped financial institutions put technology to work. Today we connect them with the people who need credit." />
+<PageHero eyebrow="Who we are" title="From system integration" line2="to digital lending."
+  sub="Since 2013 we have made different technologies work as one. Today we do the same for credit, with OrangeFINNEX." />
 
 <section class="s-white" id="story">
   <div class="wrap">
@@ -26,14 +26,23 @@ const shift = [
   </div>
 </section>
 
+<section class="s-dark ts-glow" id="journey">
+  <div class="wrap">
+    <p class="kicker">Our journey</p>
+    <h2 class="h2">2013 to now, and what comes next.</h2>
+    <ol class="jm">{a.timeline.map((t, i) => <li class={['', '', '', 'now', 'next'][i] || undefined}><span class="yr">{t.year}</span><i aria-hidden="true"></i><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ol>
+  </div>
+</section>
+
 <section class="s-white" id="then-now">
   <div class="wrap">
     <p class="kicker">Then and now</p>
     <h2 class="h2">What we did shaped what we do.</h2>
     <div class="tn">
-      <div class="tn-h" aria-hidden="true"><b>SOMAYAJI Technolabs</b><i></i><b>SOMAYAJI TechSERV</b></div>
+      <div class="tn-h" aria-hidden="true"><b>System integration</b><i></i><b>Digital lending</b></div>
       {shift.map(([x, y]) => <div class="tn-r"><p><span class="sr">Then: </span>{x}</p><i aria-hidden="true"></i><p><span class="sr">Now: </span>{y}</p></div>)}
     </div>
+    <p class="ts-more"><a class="link" href="/about/system-integration/">More about our system integration experience</a></p>
   </div>
 </section>
 
