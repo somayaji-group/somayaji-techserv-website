@@ -25,6 +25,35 @@
       "href": "/"
     },
     {
+      "label": "About",
+      "title": "The company behind OrangeFINNEX.",
+      "text": "From system integration to digital lending marketplaces.",
+      "links": [
+        {
+          "label": "Who we are",
+          "desc": "What we do today",
+          "href": "/about/"
+        },
+        {
+          "label": "Our journey",
+          "desc": "From 2013 to digital lending",
+          "href": "/about/our-journey/"
+        },
+        {
+          "label": "SOMAYAJI Group",
+          "desc": "Our parent group",
+          "href": "https://somayaji-group.com/",
+          "external": true
+        },
+        {
+          "label": "SOMAYAJI FinTECH",
+          "desc": "Our technology company",
+          "href": "https://www.somayaji-fintech.com/",
+          "external": true
+        }
+      ]
+    },
+    {
       "label": "OrangeFINNEX",
       "title": "One application. Many lenders.",
       "text": "The digital lending platform and marketplace that connects credit demand with credit supply.",
@@ -83,35 +112,6 @@
           "label": "Become a partner",
           "desc": "Apply in a few minutes",
           "href": "/partner/become-a-partner/"
-        }
-      ]
-    },
-    {
-      "label": "About",
-      "title": "The company behind OrangeFINNEX.",
-      "text": "From system integration to digital lending marketplaces.",
-      "links": [
-        {
-          "label": "Who we are",
-          "desc": "What we do today",
-          "href": "/about/"
-        },
-        {
-          "label": "Our journey",
-          "desc": "From 2013 to digital lending",
-          "href": "/about/our-journey/"
-        },
-        {
-          "label": "SOMAYAJI Group",
-          "desc": "Our parent group",
-          "href": "https://somayaji-group.com/",
-          "external": true
-        },
-        {
-          "label": "SOMAYAJI FinTECH",
-          "desc": "Our technology company",
-          "href": "https://www.somayaji-fintech.com/",
-          "external": true
         }
       ]
     },
