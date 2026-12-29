@@ -272,11 +272,10 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
 /* CTA + footer */
 .cta{padding:80px 0}
 .cta-panel{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:32px;padding:64px;background:radial-gradient(110% 140% at 100% 0%,rgba(253,135,27,.24),transparent 55%),var(--black)}
-.cta-globe{position:absolute;right:72px;top:50%;width:340px;aspect-ratio:363/353;margin-top:-170px;pointer-events:none;filter:drop-shadow(0 0 70px rgba(253,135,27,.35))}
-/* globe: the yellow pole stays fixed, the red rings turn (public/js/globe.js) */
-.cta-globe img,.cta-globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cta-mark{position:absolute;right:72px;top:50%;width:340px;aspect-ratio:1;margin-top:-170px;pointer-events:none}
+.cta-mark::before{content:"";position:absolute;inset:-35%;background:radial-gradient(closest-side,rgba(253,135,27,.3),transparent)}
 .cta .cta-grid{flex-direction:column;align-items:flex-start;max-width:60%}
-@media (max-width:1080px){.cta-globe{position:relative;top:auto;right:auto;width:150px;margin:0 0 32px}.cta .cta-grid{max-width:none}.cta-panel{padding:48px 32px}}
+@media (max-width:1080px){.cta-mark{position:relative;top:auto;right:auto;width:150px;margin:0 0 32px}.cta .cta-grid{max-width:none}.cta-panel{padding:48px 32px}}
 .cta-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5.8vw,88px);line-height:1;letter-spacing:-.01em;max-width:13ch}
 .cta h2 em{color:var(--orange)}
@@ -314,8 +313,8 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
   .mega-links a{padding:12px 14px;border-color:var(--line)}
   .mega-links strong{font-size:15px}
   .mega-links span{display:none}
-  /* Closing call to action: small globe on the right, beside the heading */
-  .cta-panel .cta-globe{position:absolute;top:40px;right:24px;width:120px;margin:0}
+  /* Closing call to action: small symbol on the right, beside the heading */
+  .cta-panel .cta-mark{position:absolute;top:40px;right:24px;width:120px;margin:0}
   .cta-panel h2{max-width:calc(100% - 130px)}
   .hero-grid,.belief-grid,.panel,.ready-grid,.faq-grid,.products,.step-detail{grid-template-columns:1fr}
   .serve-panel{grid-template-columns:1fr}
@@ -335,7 +334,7 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
   .answer{padding:36px 30px}
   .quiz{padding:10px 22px 26px}
   .q{grid-template-columns:1fr}
-  .cta-panel .cta-globe{top:32px;right:18px;width:96px}
+  .cta-panel .cta-mark{top:32px;right:18px;width:96px}
   .cta-panel h2{font-size:40px;max-width:calc(100% - 100px)}
 }
 @media (max-width:400px){.nav-btn{font-size:12.5px;padding:12px 2px}.head-cta{padding:7px 12px;font-size:12.5px}.logo img{height:30px}}
@@ -978,7 +977,7 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .pains .ico{color:var(--orange)}
 /* dark sections with soft orange light */
 .ts-glow{background:radial-gradient(60% 70% at 0% 0%,rgba(253,135,27,.32),transparent 65%),radial-gradient(50% 60% at 100% 100%,rgba(253,135,27,.22),transparent 65%),#070707}
-.ts-glow .hero-ctas{margin-top:28px}
+.ts-glow .hero-ctas,.split .hero-ctas{margin-top:28px}
 
 /* ---- Marketplace dial ---- */
 .net svg{overflow:visible}
@@ -1234,3 +1233,78 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 @media (max-width:1080px){.lm-hub::before,.lmap-w,.arch-w{animation-name:tsDown}}
 @media (max-width:900px){.ts-shift>i,.fl8 li:not(.f8)::before{animation:tsDown 1s linear infinite}}
 }
+
+/* ---- Our journey: map ---- */
+.jm{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.jm li{position:relative;display:grid;grid-template-rows:auto 24px 1fr;gap:16px;padding-right:22px}
+.jm li:nth-child(1){margin-top:120px}.jm li:nth-child(2){margin-top:80px}.jm li:nth-child(3){margin-top:40px}
+.jm .yr{font-family:var(--display);font-weight:600;font-size:clamp(19px,1.8vw,23px);line-height:1.15;color:var(--orange);align-self:end;white-space:nowrap}
+.jm i{position:relative;display:block}
+.jm i::before{content:"";position:absolute;z-index:1;left:0;top:1px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#070707;border:4px solid var(--orange)}
+.jm li:not(:last-child) i::after{content:"";position:absolute;left:11px;top:-28px;width:calc(100% + 22px);height:40px;background:linear-gradient(to bottom right,transparent calc(50% - 1.500px),var(--orange) calc(50% - 1.500px) calc(50% + 1.500px),transparent calc(50% + 1.500px))}
+.jm div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:22px}
+.jm h3{font-size:19px;line-height:1.25}.jm p{margin-top:8px;color:#c9c9c9;font-size:15.5px;line-height:1.5}
+.jm .now i::before{background:var(--orange);box-shadow:0 0 0 8px rgba(253,135,27,.3)}
+.jm .now div{background:linear-gradient(150deg,#fd871b,#b84a06);border-color:transparent}.jm .now p{color:#fff}
+.jm .next i::before{border-style:dashed}.jm .next div{border:2px dashed rgba(253,135,27,.7)}
+@media (max-width:1080px){
+.jm{grid-template-columns:1fr;margin-top:48px}
+.jm li,.jm li:nth-child(n){margin:0;display:block;padding:0 0 30px 44px}
+.jm i{position:absolute;left:0;top:2px;bottom:0;width:22px}
+.jm li:not(:last-child) i::after{top:11px;left:10px;width:3px;height:100%;background:var(--orange)}
+.jm .yr{display:block;margin-bottom:12px}
+}
+
+/* ---- Our journey: system integration ---- */
+.ihub{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1.05fr) 110px minmax(0,1fr);align-items:center}
+.ihub ul{list-style:none;margin:0;padding:0}
+.ihub>ul{display:grid;grid-template-rows:repeat(4,1fr);gap:14px}
+.ihub>ul li{display:flex;align-items:center;gap:14px;min-height:76px;background:#f4f4f4;border-radius:16px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.3}
+.ihub .ico{color:var(--orange)}
+.ihub svg:not(.ico){width:100%;height:100%;align-self:stretch}
+.ihub path{vector-effect:non-scaling-stroke}
+.ihub svg:not(.ico) path{fill:none;stroke:var(--orange);stroke-width:3;stroke-dasharray:8 8}
+.ihub-c{background:#fff;color:#000;border:2px solid var(--orange);border-radius:28px;padding:36px 24px;text-align:center;box-shadow:0 18px 60px rgba(253,135,27,.22)}
+.ihub-c img{display:block;width:min(100%,250px);height:auto;margin:0 auto}
+.ihub-c>span{display:block;margin-top:14px;font-weight:600;color:#444}
+.ihub-c ul{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ihub-c li{background:#f2f2f2;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14px}
+@media (max-width:1080px){.ihub{grid-template-columns:1fr}.ihub>ul{grid-template:auto/1fr 1fr;gap:12px}.ihub svg:not(.ico){height:44px}.ihub svg:not(.ico) path{display:none}.ihub svg:not(.ico){width:3px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px)}}
+@media (max-width:560px){.ihub>ul li{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;font-size:14.5px}}
+.life{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:44px 0}
+.life li{position:relative;padding-right:26px}
+.life span{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:18px}
+.life li:not(:last-child)::before{content:"";position:absolute;left:0;top:23px;width:100%;height:3px;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 16px);background-size:16px 3px}
+.life h3{font-size:21px;margin-top:18px}.life p{margin-top:6px;font-size:16px;line-height:1.5;color:#444}
+@media (max-width:1080px) and (min-width:641px){.life{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.life{grid-template-columns:1fr;gap:0}.life li{padding:0 0 28px 68px}.life span{position:absolute;left:0;top:0}.life h3{margin-top:0}.life li:not(:last-child)::before{left:23px;width:3px;height:100%;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px);background-size:3px 16px}}
+.areas{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.areas li{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:22px 24px;font-weight:700;font-size:17px;line-height:1.3}
+.areas .ico{color:var(--orange)}
+@media (max-width:900px){.areas{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.areas{grid-template-columns:1fr;gap:10px}.areas li{padding:16px 18px}}
+@media (prefers-reduced-motion:no-preference){.ihub svg:not(.ico) path{animation:tsBeam2 1s linear infinite}}
+@keyframes tsBeam2{to{stroke-dashoffset:-16}}
+.life li,.areas li{min-width:0}
+.s-white .areas li{background:#f4f4f4}.s-grey .tn-r p:first-child{background:#fff}
+
+/* ---- Who we are: three service models ---- */
+.models .mname{display:block;font-family:var(--display);font-weight:600;font-size:44px;line-height:1;color:var(--orange)}
+.models h3{margin-top:16px}
+
+/* ---- TechSERV symbol (the round part of the logo), home page closing panel ----
+   The outer arcs turn one way, the inner arcs and yellow points the other way.
+   Each turn ends in the exact logo position, then a signal goes out from the centre. */
+.tmark{position:relative;display:block;width:100%;height:auto;overflow:visible;fill:#e31e24}
+.tmark .tm-y{fill:#fcba00}.tmark .tm-y path{stroke:#fcba00;stroke-width:5.6;fill:none}
+@media (prefers-reduced-motion:no-preference){
+.tm-out{animation:tmOut 12s cubic-bezier(.6,0,.3,1) infinite}
+.tm-in{animation:tmIn 12s cubic-bezier(.6,0,.3,1) infinite}
+.tm-core{animation:tmCore 12s ease-in-out infinite}
+.tm-in>path{animation:tmSignal 12s linear .25s infinite}
+.tm-out path{animation:tmSignal 12s linear .5s infinite}
+}
+@keyframes tmOut{0%{transform:rotate(0)}70%,100%{transform:rotate(180deg)}}
+@keyframes tmIn{0%{transform:rotate(0)}70%,100%{transform:rotate(-360deg)}}
+@keyframes tmCore{0%,72%,82%,92%,100%{transform:scale(1)}77%,87%{transform:scale(1.13)}}
+@keyframes tmSignal{0%,73%,82%,83%,92%,100%{fill:#e31e24}77%,87%{fill:#ff7a4d}}

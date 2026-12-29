@@ -1,0 +1,14 @@
+---
+// Picture for the Our journey page: a bank's different technologies, connected through one integrator.
+import Icon from './Icon.astro';
+const left = [['bank', 'Core banking'], ['money', 'ATMs and cash recyclers'], ['pay', 'UPI and digital payments'], ['phone', 'Mobile and internet banking']];
+const right = [['card', 'Cards and payment switch'], ['docs', 'Loan origination'], ['server', 'Data centre and disaster recovery'], ['shield', 'Cybersecurity and network']];
+const ys = [12.5, 37.5, 62.5, 87.5];
+---
+<div class="ihub" role="img" aria-label="Eight banking technologies, such as core banking, ATMs, digital payments, cards, loan origination, data centre and cybersecurity, connected through SOMAYAJI TechSERV as the system integrator.">
+  <ul aria-hidden="true">{left.map(([i, t]) => <li><Icon name={i} size={28} /><span>{t}</span></li>)}</ul>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{ys.map((y) => <path d={`M0 ${y}C60 ${y} 40 50 100 50`} />)}</svg>
+  <div class="ihub-c" aria-hidden="true"><img src="/images/logo.png" alt="" width="226" height="46" /><span>System integrator</span><ul><li>Architecture</li><li>APIs</li><li>Vendors</li><li>Support</li></ul></div>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{ys.map((y) => <path d={`M0 50C60 50 40 ${y} 100 ${y}`} />)}</svg>
+  <ul aria-hidden="true">{right.map(([i, t]) => <li><Icon name={i} size={28} /><span>{t}</span></li>)}</ul>
+</div>

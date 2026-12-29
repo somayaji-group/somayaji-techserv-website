@@ -1,39 +1,36 @@
 ---
-// About > Who we are. Story, vision, mission and values come from "about" in src/data/site.json.
+// About > Who we are. Story, service models, vision, mission and values come from "about" in src/data/site.json.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const a = site.about;
-const shift = [
-  ['Integrating core banking systems', 'Connecting lenders to one marketplace through APIs'],
-  ['Kiosks and ATMs for self-service banking', 'Digital journeys where customers apply for credit themselves'],
-  ['Anti-money laundering systems', 'KYC, AML and consent built into every application'],
-  ['Reconciliation and support services', 'Audit trails, platform billing and partner support'],
-];
 ---
-<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV began in Bengaluru in 2013 as SOMAYAJI Technolabs. Today it runs OrangeFINNEX, a digital lending platform and marketplace.">
+<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV is the flagship company of the SOMAYAJI Group. It runs OrangeFINNEX, a digital lending marketplace for borrowers, merchants and lenders.">
 <div class="lt">
-<PageHero eyebrow="Who we are" title="From banking systems" line2="to a marketplace for credit."
-  sub="Since 2013 we have helped financial institutions put technology to work. Today we connect them with the people who need credit." />
+<PageHero eyebrow="Who we are" title="Connecting markets." line2="Enabling finance."
+  sub="We bring borrowers, merchants and lenders together on one digital lending marketplace." />
 
 <section class="s-white" id="story">
   <div class="wrap">
     <div class="split">
       <div><p class="kicker">In brief</p><h2 class="h2">The company behind OrangeFINNEX.</h2></div>
-      <div>{a.story.map((p) => <p class="body">{p}</p>)}</div>
+      <div>{a.story.map((p) => <p class="body">{p}</p>)}<p class="ts-more"><a class="link" href="/about/our-journey/">See our journey since 2013</a></p></div>
     </div>
   </div>
 </section>
 
-<section class="s-white" id="then-now">
+<section class="s-dark ts-glow" id="today">
   <div class="wrap">
-    <p class="kicker">Then and now</p>
-    <h2 class="h2">What we did shaped what we do.</h2>
-    <div class="tn">
-      <div class="tn-h" aria-hidden="true"><b>SOMAYAJI Technolabs</b><i></i><b>SOMAYAJI TechSERV</b></div>
-      {shift.map(([x, y]) => <div class="tn-r"><p><span class="sr">Then: </span>{x}</p><i aria-hidden="true"></i><p><span class="sr">Now: </span>{y}</p></div>)}
+    <div class="split">
+      <div><p class="kicker">What we do today</p><h2 class="h2">One marketplace. Three service models.</h2></div>
+      <div>
+        <p class="body">OrangeFINNEX puts borrowers and lenders on the same digital platform. One application can reach several lenders, and the loan is handled digitally from enquiry to payout.</p>
+        <p class="body">It is designed to support business and consumer lending. We will also offer lending technology on its own, as a service.</p>
+      </div>
     </div>
+    <div class="lc c3 models">{a.models.map((m) => <div><span class="mname">{m.name}</span><h3>{m.label}</h3><p>{m.text}</p></div>)}</div>
+    <div class="hero-ctas"><a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a><a class="btn btn-ghost-light" href="/orangefinnex/how-it-works/">See how it works</a></div>
   </div>
 </section>
 
