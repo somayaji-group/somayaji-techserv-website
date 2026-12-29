@@ -2,6 +2,7 @@
 // Home page. Hero text, figures and the group section come from src/data/site.json;
 // the other sections are written here. Interactive parts run from /js/inner.js and /js/finnex.js.
 import Base from '../layouts/Base.astro';
+import TechMark from '../components/TechMark.astro';
 import site from '../data/site.json';
 import NetworkDial from '../components/NetworkDial.astro';
 import LenderMatch from '../components/LenderMatch.astro';
@@ -197,7 +198,7 @@ const sides = [
 
 <!-- CTA -->
 <section class="cta" id="cta" aria-labelledby="cta-title">
-  <div class="wrap"><div class="cta-panel"><div class="cta-globe"><img class="globe-still" src="/images/globe.png" alt="" width="363" height="353" /></div><div class="cta-grid">
+  <div class="wrap"><div class="cta-panel"><div class="cta-mark"><TechMark /></div><div class="cta-grid">
     <div>
       <h2 id="cta-title">Let's put credit within <em>reach.</em></h2>
       <p>See OrangeFINNEX with your own products, merchants or lending policy in mind.</p>
@@ -211,5 +212,4 @@ const sides = [
 </div>
 <script is:inline src={`/js/inner.js?v=${v}`} defer></script>
 <script is:inline src={`/js/finnex.js?v=${v}`} defer></script>
-<script is:inline src={`/js/globe.js?v=${v}`} defer></script>
 </Base>

@@ -1,0 +1,14 @@
+---
+// The round symbol from the SOMAYAJI TechSERV logo, drawn so that its parts can move.
+// The motion is in public/styles.css under "TechSERV symbol". It stays still for visitors who prefer less motion.
+const outer = 'M-82.8 -105A133.700 133.700 0 0 1 82.8 -105L67.1 -89.2A111.600 111.600 0 0 0 -67.1 -89.2Z';
+const inner = 'M79 -56.8A97.300 97.300 0 0 1 79 56.8L62 40A73.800 73.800 0 0 0 62 -40Z';
+---
+<svg class="tmark" viewBox="-140 -140 280 280" aria-hidden="true" focusable="false">
+  <g class="tm-out">{[0, 90, 180, 270].map((r) => <path d={outer} transform={`rotate(${r})`} />)}</g>
+  <g class="tm-in">
+    {[0, 180].map((r) => <path d={inner} transform={`rotate(${r})`} />)}
+    <g class="tm-y"><path d="M-51 -69L-25 -37.500M-27 77L-12.500 43.500" /><circle cx="-51" cy="-69" r="10.400" /><circle cx="-27" cy="77" r="20.500" /></g>
+  </g>
+  <path class="tm-core" d="M8.500 -37.600A17.800 17.800 0 0 0 33 -19.900A38.500 38.500 0 1 1 8.500 -37.600Z" />
+</svg>

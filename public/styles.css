@@ -272,11 +272,10 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
 /* CTA + footer */
 .cta{padding:80px 0}
 .cta-panel{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:32px;padding:64px;background:radial-gradient(110% 140% at 100% 0%,rgba(253,135,27,.24),transparent 55%),var(--black)}
-.cta-globe{position:absolute;right:72px;top:50%;width:340px;aspect-ratio:363/353;margin-top:-170px;pointer-events:none;filter:drop-shadow(0 0 70px rgba(253,135,27,.35))}
-/* globe: the yellow pole stays fixed, the red rings turn (public/js/globe.js) */
-.cta-globe img,.cta-globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cta-mark{position:absolute;right:72px;top:50%;width:340px;aspect-ratio:1;margin-top:-170px;pointer-events:none}
+.cta-mark::before{content:"";position:absolute;inset:-35%;background:radial-gradient(closest-side,rgba(253,135,27,.3),transparent)}
 .cta .cta-grid{flex-direction:column;align-items:flex-start;max-width:60%}
-@media (max-width:1080px){.cta-globe{position:relative;top:auto;right:auto;width:150px;margin:0 0 32px}.cta .cta-grid{max-width:none}.cta-panel{padding:48px 32px}}
+@media (max-width:1080px){.cta-mark{position:relative;top:auto;right:auto;width:150px;margin:0 0 32px}.cta .cta-grid{max-width:none}.cta-panel{padding:48px 32px}}
 .cta-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5.8vw,88px);line-height:1;letter-spacing:-.01em;max-width:13ch}
 .cta h2 em{color:var(--orange)}
@@ -314,8 +313,8 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
   .mega-links a{padding:12px 14px;border-color:var(--line)}
   .mega-links strong{font-size:15px}
   .mega-links span{display:none}
-  /* Closing call to action: small globe on the right, beside the heading */
-  .cta-panel .cta-globe{position:absolute;top:40px;right:24px;width:120px;margin:0}
+  /* Closing call to action: small symbol on the right, beside the heading */
+  .cta-panel .cta-mark{position:absolute;top:40px;right:24px;width:120px;margin:0}
   .cta-panel h2{max-width:calc(100% - 130px)}
   .hero-grid,.belief-grid,.panel,.ready-grid,.faq-grid,.products,.step-detail{grid-template-columns:1fr}
   .serve-panel{grid-template-columns:1fr}
@@ -335,7 +334,7 @@ details p{padding:0 56px 28px 0;font-size:17px;color:var(--grey)}
   .answer{padding:36px 30px}
   .quiz{padding:10px 22px 26px}
   .q{grid-template-columns:1fr}
-  .cta-panel .cta-globe{top:32px;right:18px;width:96px}
+  .cta-panel .cta-mark{top:32px;right:18px;width:96px}
   .cta-panel h2{font-size:40px;max-width:calc(100% - 100px)}
 }
 @media (max-width:400px){.nav-btn{font-size:12.5px;padding:12px 2px}.head-cta{padding:7px 12px;font-size:12.5px}.logo img{height:30px}}
@@ -1292,3 +1291,20 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 /* ---- Who we are: three service models ---- */
 .models .mname{display:block;font-family:var(--display);font-weight:600;font-size:44px;line-height:1;color:var(--orange)}
 .models h3{margin-top:16px}
+
+/* ---- TechSERV symbol (the round part of the logo), home page closing panel ----
+   The outer arcs turn one way, the inner arcs and yellow points the other way.
+   Each turn ends in the exact logo position, then a signal goes out from the centre. */
+.tmark{position:relative;display:block;width:100%;height:auto;overflow:visible;fill:#e31e24}
+.tmark .tm-y{fill:#fcba00}.tmark .tm-y path{stroke:#fcba00;stroke-width:5.6;fill:none}
+@media (prefers-reduced-motion:no-preference){
+.tm-out{animation:tmOut 12s cubic-bezier(.6,0,.3,1) infinite}
+.tm-in{animation:tmIn 12s cubic-bezier(.6,0,.3,1) infinite}
+.tm-core{animation:tmCore 12s ease-in-out infinite}
+.tm-in>path{animation:tmSignal 12s linear .25s infinite}
+.tm-out path{animation:tmSignal 12s linear .5s infinite}
+}
+@keyframes tmOut{0%{transform:rotate(0)}70%,100%{transform:rotate(180deg)}}
+@keyframes tmIn{0%{transform:rotate(0)}70%,100%{transform:rotate(-360deg)}}
+@keyframes tmCore{0%,72%,82%,92%,100%{transform:scale(1)}77%,87%{transform:scale(1.13)}}
+@keyframes tmSignal{0%,73%,82%,83%,92%,100%{fill:#e31e24}77%,87%{fill:#ff7a4d}}
