@@ -1,0 +1,102 @@
+---
+// About > Our journey: the map, the system integration experience, and how it led to OrangeFINNEX.
+// The stops on the map come from "about.timeline" in src/data/site.json. The other lists are at the top of this file.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import IntegrationHub from '../../components/IntegrationHub.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../data/site.json';
+const a = site.about;
+const steps = [
+  ['Understand', 'We learn what the business needs.'],
+  ['Identify', 'We evaluate the solutions that fit.'],
+  ['Select partners', 'We choose the right technology providers.'],
+  ['Design', 'We plan the architecture as one system.'],
+  ['Integrate', 'We connect software, hardware and APIs.'],
+  ['Test', 'We check and validate before launch.'],
+  ['Go live', 'We deploy, train users and hand over.'],
+  ['Support', 'We maintain and support what we deliver.'],
+];
+const areas = [
+  ['bank', 'Banking and financial technology'], ['pay', 'Digital payments and transaction banking'], ['docs', 'Enterprise applications'],
+  ['server', 'IT infrastructure and networking'], ['cloud', 'Cloud and data centre'], ['shield', 'Cybersecurity'],
+  ['gear', 'Business process automation'], ['agent', 'Managed IT services'], ['choose', 'Technology consulting'],
+];
+const shift = [
+  ['Connecting a bank\'s applications through APIs', 'Connecting lenders and partners on one platform through APIs'],
+  ['Managing many technology vendors as one partner', 'Bringing many lenders into one marketplace'],
+  ['Digital payments and transaction banking', 'Digital loan journeys, from application to disbursement'],
+  ['Implementation, training and technical support', 'Set-up, training and support for every partner'],
+];
+---
+<Base fullTitle="Our Journey Since 2013 | SOMAYAJI TechSERV" description="SOMAYAJI TechSERV began in 2013 as SOMAYAJI Technolabs, a system integration company. See how that experience led to OrangeFINNEX, our digital lending marketplace.">
+<div class="lt">
+<PageHero crumb="About" crumbHref="/about/" eyebrow="Our journey" title="From system integration" line2="to digital lending."
+  sub="Since 2013 we have made different technologies work as one. Today we do the same for credit, with OrangeFINNEX." />
+
+<section class="s-dark ts-glow" id="map">
+  <div class="wrap">
+    <p class="kicker">Milestones</p>
+    <h2 class="h2">2013 to now, and what comes next.</h2>
+    <ol class="jm">{a.timeline.map((t, i) => <li class={['', '', 'now', 'next'][i] || undefined}><span class="yr">{t.year}</span><i aria-hidden="true"></i><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ol>
+  </div>
+</section>
+
+<section class="s-white" id="experience">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">What we built on</p><h2 class="h2">One partner for the whole picture.</h2></div>
+      <div>
+        <p class="body">A bank runs on many technologies, often from many vendors. As a system integrator, we make them work together: we design the architecture, coordinate the vendors, connect the systems and support them.</p>
+        <p class="body">The company was founded on its leadership's experience in enterprise software, payment solutions and large turnkey projects.</p>
+      </div>
+    </div>
+    <IntegrationHub />
+    <p class="note">Illustration of a typical banking technology set-up.</p>
+  </div>
+</section>
+
+<section class="s-grey" id="how">
+  <div class="wrap">
+    <p class="kicker">How we deliver</p>
+    <h2 class="h2">From first requirement to ongoing support.</h2>
+    <ol class="life">{steps.map(([t, d], i) => <li><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div>
+</section>
+
+<section class="s-white" id="areas">
+  <div class="wrap">
+    <p class="kicker">Where we work</p>
+    <h2 class="h2">Business verticals and services.</h2>
+    <ul class="areas">{areas.map(([i, t]) => <li><Icon name={i} size={30} /><span>{t}</span></li>)}</ul>
+  </div>
+</section>
+
+<section class="s-grey" id="then-now">
+  <div class="wrap">
+    <p class="kicker">Then and now</p>
+    <h2 class="h2">What we did shaped what we do.</h2>
+    <div class="tn">
+      <div class="tn-h" aria-hidden="true"><b>System integration</b><i></i><b>Digital lending</b></div>
+      {shift.map(([x, y]) => <div class="tn-r"><p><span class="sr">Then: </span>{x}</p><i aria-hidden="true"></i><p><span class="sr">Now: </span>{y}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="s-dark ts-glow" id="next">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">Where we are going</p><h2 class="h2">Digital lending marketplaces, across countries.</h2></div>
+      <div>
+        <p class="body">OrangeFINNEX is our main focus today. It connects merchants, businesses, individual borrowers and lenders through one digital infrastructure.</p>
+        <p class="body">Our aim is to set up marketplaces like it in India and abroad, and to add services that suit each market.</p>
+        <div class="hero-ctas"><a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<Cta />
+</div>
+<script src="/js/inner.js" is:inline defer></script>
+</Base>

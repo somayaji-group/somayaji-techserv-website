@@ -1,48 +1,36 @@
 ---
-// About > Who we are. Story, timeline, vision, mission and values come from "about" in src/data/site.json.
+// About > Who we are. Story, service models, vision, mission and values come from "about" in src/data/site.json.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const a = site.about;
-const shift = [
-  ['Connecting a bank\'s applications through APIs', 'Connecting lenders and partners on one platform through APIs'],
-  ['Managing many technology vendors as one partner', 'Bringing many lenders into one marketplace'],
-  ['Digital payments and transaction banking', 'Digital loan journeys, from application to disbursement'],
-  ['Implementation, training and technical support', 'Set-up, training and support for every partner'],
-];
 ---
-<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV has been a system integrator since 2013, first as SOMAYAJI Technolabs. Today it runs OrangeFINNEX, a digital lending platform and marketplace.">
+<Base fullTitle="About SOMAYAJI TechSERV | A SOMAYAJI Group company" description="SOMAYAJI TechSERV is the flagship company of the SOMAYAJI Group. It runs OrangeFINNEX, a digital lending marketplace for borrowers, merchants and lenders.">
 <div class="lt">
-<PageHero eyebrow="Who we are" title="From system integration" line2="to digital lending."
-  sub="Since 2013 we have made different technologies work as one. Today we do the same for credit, with OrangeFINNEX." />
+<PageHero eyebrow="Who we are" title="Connecting markets." line2="Enabling finance."
+  sub="We bring borrowers, merchants and lenders together on one digital lending marketplace." />
 
 <section class="s-white" id="story">
   <div class="wrap">
     <div class="split">
       <div><p class="kicker">In brief</p><h2 class="h2">The company behind OrangeFINNEX.</h2></div>
-      <div>{a.story.map((p) => <p class="body">{p}</p>)}</div>
+      <div>{a.story.map((p) => <p class="body">{p}</p>)}<p class="ts-more"><a class="link" href="/about/our-journey/">See our journey since 2013</a></p></div>
     </div>
   </div>
 </section>
 
-<section class="s-dark ts-glow" id="journey">
+<section class="s-dark ts-glow" id="today">
   <div class="wrap">
-    <p class="kicker">Our journey</p>
-    <h2 class="h2">2013 to now, and what comes next.</h2>
-    <ol class="jm">{a.timeline.map((t, i) => <li class={['', '', '', 'now', 'next'][i] || undefined}><span class="yr">{t.year}</span><i aria-hidden="true"></i><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ol>
-  </div>
-</section>
-
-<section class="s-white" id="then-now">
-  <div class="wrap">
-    <p class="kicker">Then and now</p>
-    <h2 class="h2">What we did shaped what we do.</h2>
-    <div class="tn">
-      <div class="tn-h" aria-hidden="true"><b>System integration</b><i></i><b>Digital lending</b></div>
-      {shift.map(([x, y]) => <div class="tn-r"><p><span class="sr">Then: </span>{x}</p><i aria-hidden="true"></i><p><span class="sr">Now: </span>{y}</p></div>)}
+    <div class="split">
+      <div><p class="kicker">What we do today</p><h2 class="h2">One marketplace. Three service models.</h2></div>
+      <div>
+        <p class="body">OrangeFINNEX puts borrowers and lenders on the same digital platform. One application can reach several lenders, and the loan is handled digitally from enquiry to payout.</p>
+        <p class="body">It is designed to support business and consumer lending. We will also offer lending technology on its own, as a service.</p>
+      </div>
     </div>
-    <p class="ts-more"><a class="link" href="/about/system-integration/">More about our system integration experience</a></p>
+    <div class="lc c3 models">{a.models.map((m) => <div><span class="mname">{m.name}</span><h3>{m.label}</h3><p>{m.text}</p></div>)}</div>
+    <div class="hero-ctas"><a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a><a class="btn btn-ghost-light" href="/orangefinnex/how-it-works/">See how it works</a></div>
   </div>
 </section>
 

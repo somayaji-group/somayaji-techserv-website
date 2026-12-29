@@ -10,13 +10,13 @@ const ownerName = site.legalName.includes('PLACEHOLDER') ? site.name : site.lega
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <span class="foot-logo"><span class="logo-text">SOMAYAJI <b>TechSERV</b></span></span>
+        <span class="foot-logo"><img src="/images/logo.png" alt={site.name} width="226" height="46" /></span>
         <p class="foot-brief">{site.footerBrief}</p>
         <div class="foot-certs">{site.principles.map((x) => <span>{x}</span>)}</div>
       </div>
       <div><h4>OrangeFINNEX</h4><ul><li><a href="/orangefinnex/">Platform overview</a></li><li><a href="/orangefinnex/how-it-works/">How it works</a></li><li><a href="/orangefinnex/who-it-is-for/">Who it is for</a></li></ul></div>
       <div><h4>Partner</h4><ul><li><a href="/partner/">Partner with us</a></li><li><a href="/partner/launch-your-marketplace/">Launch your own marketplace</a></li><li><a href="/partner/become-a-partner/">Become a partner</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/about/">Who we are</a></li><li><a href="/about/#journey">Our journey</a></li><li><a href="/about/system-integration/">System integration</a></li><li><a href="/contact/">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about/">Who we are</a></li><li><a href="/about/our-journey/">Our journey</a></li><li><a href="/contact/">Contact us</a></li></ul></div>
       <div><h4>{site.parent.name}</h4><ul><li><a href={site.parent.url} rel="noopener">{site.parent.name} ↗</a></li>{site.groupCompanies.map((g) => <li><a href={g.url} rel="noopener">{g.name} ↗</a></li>)}</ul></div>
     </div>
     <div class="foot-mid">

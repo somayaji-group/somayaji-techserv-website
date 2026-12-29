@@ -4,11 +4,10 @@ import site from '../data/site.json';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const matches = (href: string) => !!href && href.startsWith('/') && (href === '/' ? path === '/' : path.startsWith(href));
 const brandParts = (label: string) => [label.slice(0, 6), label.slice(6)];
-// No TechSERV logo yet: the name is shown as text. When a logo arrives, put it in public/images/ and use an <img> here.
 ---
 <header class="site-head" id="top">
   <div class="wrap head-row">
-    <a class="logo" href="/" aria-label={`${site.name} home`}><span class="logo-text">SOMAYAJI <b>TechSERV</b></span></a>
+    <a class="logo" href="/" aria-label={`${site.name} home`}><img src="/images/logo.png" alt={site.name} width="226" height="46" /></a>
     <nav class="nav" aria-label="Main">
       <ul>
         {site.nav.map((item: any) => item.links ? (

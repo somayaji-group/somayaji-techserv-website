@@ -1235,10 +1235,10 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 @media (max-width:900px){.ts-shift>i,.fl8 li:not(.f8)::before{animation:tsDown 1s linear infinite}}
 }
 
-/* ---- About: journey map ---- */
-.jm{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+/* ---- Our journey: map ---- */
+.jm{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .jm li{position:relative;display:grid;grid-template-rows:auto 24px 1fr;gap:16px;padding-right:22px}
-.jm li:nth-child(1){margin-top:160px}.jm li:nth-child(2){margin-top:120px}.jm li:nth-child(3){margin-top:80px}.jm li:nth-child(4){margin-top:40px}
+.jm li:nth-child(1){margin-top:120px}.jm li:nth-child(2){margin-top:80px}.jm li:nth-child(3){margin-top:40px}
 .jm .yr{font-family:var(--display);font-weight:600;font-size:clamp(19px,1.8vw,23px);line-height:1.15;color:var(--orange);align-self:end;white-space:nowrap}
 .jm i{position:relative;display:block}
 .jm i::before{content:"";position:absolute;z-index:1;left:0;top:1px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#070707;border:4px solid var(--orange)}
@@ -1256,18 +1256,18 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .jm .yr{display:block;margin-bottom:12px}
 }
 
-/* ---- System integration page ---- */
+/* ---- Our journey: system integration ---- */
 .ihub{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1.05fr) 110px minmax(0,1fr);align-items:center}
 .ihub ul{list-style:none;margin:0;padding:0}
 .ihub>ul{display:grid;grid-template-rows:repeat(4,1fr);gap:14px}
-.ihub>ul li{display:flex;align-items:center;gap:14px;min-height:76px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.3}
+.ihub>ul li{display:flex;align-items:center;gap:14px;min-height:76px;background:#f4f4f4;border-radius:16px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.3}
 .ihub .ico{color:var(--orange)}
 .ihub svg:not(.ico){width:100%;height:100%;align-self:stretch}
 .ihub path{vector-effect:non-scaling-stroke}
 .ihub svg:not(.ico) path{fill:none;stroke:var(--orange);stroke-width:3;stroke-dasharray:8 8}
-.ihub-c{background:#fff;color:#000;border-radius:28px;padding:40px 24px;text-align:center;box-shadow:0 0 100px rgba(253,135,27,.4)}
-.ihub-c strong{display:block;font-size:clamp(20px,2vw,27px);font-weight:800;line-height:1.15}.ihub-c strong b{color:var(--orange)}
-.ihub-c>span{display:block;margin-top:8px;font-weight:600;color:#444}
+.ihub-c{background:#fff;color:#000;border:2px solid var(--orange);border-radius:28px;padding:36px 24px;text-align:center;box-shadow:0 18px 60px rgba(253,135,27,.22)}
+.ihub-c img{display:block;width:min(100%,250px);height:auto;margin:0 auto}
+.ihub-c>span{display:block;margin-top:14px;font-weight:600;color:#444}
 .ihub-c ul{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ihub-c li{background:#f2f2f2;border-radius:12px;padding:10px 6px;font-weight:700;font-size:14px}
 @media (max-width:1080px){.ihub{grid-template-columns:1fr}.ihub>ul{grid-template:auto/1fr 1fr;gap:12px}.ihub svg:not(.ico){height:44px}.ihub svg:not(.ico) path{display:none}.ihub svg:not(.ico){width:3px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px)}}
@@ -1286,3 +1286,9 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 @media (max-width:560px){.areas{grid-template-columns:1fr;gap:10px}.areas li{padding:16px 18px}}
 @media (prefers-reduced-motion:no-preference){.ihub svg:not(.ico) path{animation:tsBeam2 1s linear infinite}}
 @keyframes tsBeam2{to{stroke-dashoffset:-16}}
+.life li,.areas li{min-width:0}
+.s-white .areas li{background:#f4f4f4}.s-grey .tn-r p:first-child{background:#fff}
+
+/* ---- Who we are: three service models ---- */
+.models .mname{display:block;font-family:var(--display);font-weight:600;font-size:44px;line-height:1;color:var(--orange)}
+.models h3{margin-top:16px}
