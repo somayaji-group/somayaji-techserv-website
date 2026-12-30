@@ -6,28 +6,75 @@ import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const a = site.about;
+const drive = [
+  ['A vision beyond the project', 'Every assignment was a chance to ask a larger question: how could finance work better for everyone involved?'],
+  ['Research as a habit', 'We kept studying, testing and refining ideas, long before there was a product to show for it.'],
+  ['In step with change', 'As identity, payments and credit moved online, we followed each shift closely and prepared for the next one.'],
+  ['An insider\'s view of lending', 'Years of working alongside banks showed us what lenders need, what slows them down and what they will not compromise on.'],
+];
+const today = [
+  ['For borrowers', 'One application that can reach several lenders, with offers to compare and a clear view of what happens next.', '/orangefinnex/who-it-is-for/#borrowers'],
+  ['For merchants and DSAs', 'The power to offer finance at the moment a customer needs it, with many lenders behind a single platform.', '/orangefinnex/who-it-is-for/#merchants'],
+  ['For banks, NBFCs and MFIs', 'Verified, matched applications, and four ways to plug in, from receiving leads to running the complete platform.', '/orangefinnex/#models'],
+  ['For market builders', 'A lending marketplace under your own brand, on your own infrastructure, with our technology and team behind it.', '/partner/launch-your-marketplace/'],
+];
 ---
-<Base fullTitle="Our Journey | SOMAYAJI TechSERV" description="SOMAYAJI TechSERV was founded in 2013. Since 2023, its focus has been OrangeFINNEX, a complete digital lending platform.">
+<Base fullTitle="Our Journey | SOMAYAJI TechSERV" description="From 2013 to OrangeFINNEX: how years of research and a bigger vision led SOMAYAJI TechSERV to a complete digital lending platform.">
 <div class="lt">
-<PageHero crumb="About" crumbHref="/about/" eyebrow="Our journey" title="Ten years with banks." line2="Now, one lending platform."
-  sub="We were founded in 2013. Since 2023, our focus has been OrangeFINNEX, a complete digital lending platform." />
+<PageHero crumb="About" crumbHref="/about/" eyebrow="Our journey" title="We always saw" line2="something bigger."
+  sub="A vision that began in 2013, years of patient research, and one platform that brings it all together: OrangeFINNEX." />
+
+<section class="s-white" id="vision">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">The vision</p><h2 class="h2">The ambition was there from the start.</h2></div>
+      <div>
+        <p class="jlead">We believed technology could do far more than keep a bank running. It could change who gets access to credit, and how soon it reaches them.</p>
+        <p class="body">So while we delivered for our clients, we kept looking ahead. We studied how lending really works. We followed every shift in digital payments, identity and data. And we kept asking what the next generation of finance would need.</p>
+        <p class="body">The answer became clearer with every year of research. Borrowers, merchants and lenders did not need one more system each. They needed a place to meet. OrangeFINNEX is that place.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="s-dark ts-glow" id="map">
   <div class="wrap">
     <p class="kicker">Milestones</p>
-    <h2 class="h2">2013 to now, and what comes next.</h2>
+    <h2 class="h2">One vision, carried forward.</h2>
     <ol class="jm">{a.timeline.map((t, i) => <li class={['', 'now', 'next'][i] || undefined}><span class="yr">{t.year}</span><i aria-hidden="true"></i><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ol>
   </div>
 </section>
 
-<section class="s-white" id="next">
+<section class="s-grey" id="drive">
+  <div class="wrap">
+    <p class="kicker">What drives us</p>
+    <h2 class="h2">The product is new. The thinking behind it is not.</h2>
+    <div class="lc c4">{drive.map(([t, d]) => <div class="bar"><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="s-white" id="today">
   <div class="wrap">
     <div class="split">
-      <div><p class="kicker">Where we are going</p><h2 class="h2">Digital lending marketplaces, across countries.</h2></div>
+      <div><p class="kicker">TechSERV today</p><h2 class="h2">Bringing the whole lending market to one place.</h2></div>
       <div>
-        <p class="body">OrangeFINNEX is our business today. It connects merchants, businesses, individual borrowers and lenders through one digital infrastructure.</p>
-        <p class="body">Our aim is to set up marketplaces like it in India and abroad, and to add services that suit each market.</p>
-        <div class="hero-ctas"><a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a><a class="btn btn-outline" href="/orangefinnex/how-it-works/">See how it works</a></div>
+        <p class="jlead">With OrangeFINNEX, a loan can begin at a shop counter, reach several lenders and return with offers to choose from, all in one connected digital journey.</p>
+        <p class="body">Six modules work together behind that simple experience. They capture the request, verify the customer, find the right lenders, connect the payout and keep every record in order. Consent comes first, and the credit decision always stays with the lender.</p>
+      </div>
+    </div>
+    <ul class="jrows">{today.map(([t, d, h]) => <li><a href={h}><h3>{t}</h3><p>{d}</p><span aria-hidden="true">→</span></a></li>)}</ul>
+    <p class="note">{site.disclaimer}</p>
+  </div>
+</section>
+
+<section class="s-dark ts-glow" id="next">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">The road ahead</p><h2 class="h2">The next chapter is global.</h2></div>
+      <div>
+        <p class="jlead">Every country has businesses waiting to grow and people waiting for fair access to credit. The need is universal, and so is our ambition.</p>
+        <p class="body">We aim to set up digital lending marketplaces across countries, connecting local merchants, borrowers and lenders and adding services that suit each market. We also plan to offer lending technology as a service, so that smaller institutions can use advanced tools without building them.</p>
+        <div class="hero-ctas"><a class="btn btn-orange" href="/orangefinnex/">Explore OrangeFINNEX</a><a class="btn btn-ghost-light" href="/partner/">Partner with us</a></div>
       </div>
     </div>
   </div>
