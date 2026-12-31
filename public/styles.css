@@ -1286,3 +1286,7 @@ main>.ts-cards,.ts-cards{background:#fff;color:#000;--white:#000;--black:#fff;--
 .jrows span{font-size:26px;color:var(--orange);text-align:right}
 .jrows a:hover{padding-left:16px}.jrows a:hover h3{color:#b34a05}
 @media (max-width:720px){.jrows a{grid-template-columns:1fr 28px;gap:8px 16px;padding:22px 0}.jrows p{grid-column:1;grid-row:2}.jrows span{grid-column:2;grid-row:1}}
+
+/* ---- Home page heading: sized for the longer wording ---- */
+.hopt3 .hero h1{font-size:clamp(40px,4.9vw,72px);line-height:1.04}
+.hero h1 .line2{margin-top:.08em}

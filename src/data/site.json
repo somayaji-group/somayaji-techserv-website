@@ -2,7 +2,7 @@
   "siteKey": "techserv",
   "name": "SOMAYAJI TechSERV",
   "legalName": "SOMAYAJI TechSERV India Pvt. Ltd.",
-  "tagline": "One application. Many lenders.",
+  "tagline": "Digital Lending Marketplace Connecting Borrowers and Lenders",
   "description": "SOMAYAJI TechSERV is the company behind OrangeFINNEX, a complete digital lending platform and marketplace that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs.",
   "footerBrief": "The flagship company of the SOMAYAJI Group and the company behind OrangeFINNEX, the digital lending platform and marketplace. Founded in 2013.",
   "contact": {
@@ -55,7 +55,7 @@
     },
     {
       "label": "OrangeFINNEX",
-      "title": "One application. Many lenders.",
+      "title": "Connecting borrowers and lenders.",
       "text": "The digital lending platform and marketplace that connects credit demand with credit supply.",
       "button": {
         "label": "Request a demo",
@@ -86,7 +86,7 @@
     },
     {
       "label": "Partner",
-      "title": "Your marketplace. Our technology.",
+      "title": "Bring digital lending to your market.",
       "text": "Launch OrangeFINNEX on your own infrastructure, or join the network.",
       "button": {
         "label": "Become a partner",
@@ -121,10 +121,10 @@
     }
   ],
   "home": {
-    "heroEyebrow": "OrangeFINNEX, the digital lending platform",
-    "heroTitle": "One application.",
-    "heroTitleLine2": "Many lenders.",
-    "heroText": "SOMAYAJI TechSERV runs OrangeFINNEX, the platform that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs, so credit reaches people the moment they need it.",
+    "heroEyebrow": "Meet OrangeFINNEX",
+    "heroTitle": "The digital lending marketplace",
+    "heroTitleLine2": "connecting borrowers and lenders.",
+    "heroText": "SOMAYAJI TechSERV runs OrangeFINNEX. Borrowers, merchants and DSAs apply once, reach banks, NBFCs and MFIs, and follow the loan digitally from enquiry to payout.",
     "stats": [
       {
         "value": "2013",
@@ -145,7 +145,7 @@
     ],
     "group": {
       "kicker": "Part of the SOMAYAJI Group",
-      "title": "One group. Four specialist companies.",
+      "title": "Four specialist companies, working together.",
       "text": "TechSERV works alongside sister companies in technology, regulatory technology and branding.",
       "thisCompany": "The flagship company of the group, and home of OrangeFINNEX."
     }
