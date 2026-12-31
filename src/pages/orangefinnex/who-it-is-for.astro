@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
 const groups = [
-  { id: 'borrowers', icon: 'person', name: 'Borrowers', title: 'One application. Real choice.', text: 'You ask once, at a shop, through an agent or online. Lenders whose policy fits can respond, and you decide.', path: ['Ask for credit', 'Verify digitally', 'Compare offers', 'Choose a lender'],
+  { id: 'borrowers', icon: 'person', name: 'Borrowers', title: 'More choice for every borrower.', text: 'You ask once, at a shop, through an agent or online. Lenders whose policy fits can respond, and you decide.', path: ['Ask for credit', 'Verify digitally', 'Compare offers', 'Choose a lender'],
     gains: [['See more than one offer', 'Compare terms from different lenders before you commit.'], ['Less paperwork', 'Digital KYC replaces repeated forms and photocopies.'], ['Your data, your consent', 'Details are shared only after you agree.']] },
   { id: 'merchants', icon: 'shop', name: 'Merchants', title: 'Turn "I\'ll think about it" into a sale.', text: 'Offer finance from several lenders at your counter or checkout. The platform handles KYC, consent and lender connections.', path: ['Join the network', 'Offer credit', 'Customer picks a lender', 'You get paid'],
     gains: [['Many lenders, one platform', 'No separate tie-up or integration for each lender.'], ['Larger purchases', 'Customers can spread the cost over time.'], ['Less to manage', 'The journey, checks and documents are handled digitally.']] },
@@ -20,7 +20,7 @@ const groups = [
 ---
 <Base fullTitle="Who OrangeFINNEX Is For | Borrowers, Merchants, DSAs and Lenders" description="What OrangeFINNEX offers borrowers, merchants, DSAs, banks, NBFCs, MFIs and smaller lenders.">
 <div class="lt">
-<PageHero crumb="OrangeFINNEX" crumbHref="/orangefinnex/" eyebrow="Who it is for" title="Everyone in the loan" line2="gains something."
+<PageHero crumb="OrangeFINNEX" crumbHref="/orangefinnex/" eyebrow="Who it is for" title="Digital lending" line2="for borrowers, merchants and lenders."
   sub="A marketplace works only when each side is better off. Find your side below." />
 <section class="s-white ts-jump">
   <div class="wrap"><ul>{groups.map((g) => <li><a href={`#${g.id}`}><Icon name={g.icon} size={36} /><b>{g.name}</b></a></li>)}</ul></div>

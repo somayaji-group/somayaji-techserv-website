@@ -2,9 +2,9 @@
   "siteKey": "techserv",
   "name": "SOMAYAJI TechSERV",
   "legalName": "SOMAYAJI TechSERV India Pvt. Ltd.",
-  "tagline": "One application. Many lenders.",
-  "description": "SOMAYAJI TechSERV is a system integrator since 2013 and the company behind OrangeFINNEX, a digital lending platform and marketplace that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs.",
-  "footerBrief": "The flagship company of the SOMAYAJI Group and the company behind OrangeFINNEX, the digital lending platform and marketplace. Connecting technology since 2013.",
+  "tagline": "Digital Lending Marketplace Connecting Borrowers and Lenders",
+  "description": "SOMAYAJI TechSERV is the company behind OrangeFINNEX, a complete digital lending platform and marketplace that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs.",
+  "footerBrief": "The flagship company of the SOMAYAJI Group and the company behind OrangeFINNEX, the digital lending platform and marketplace. Founded in 2013.",
   "contact": {
     "email": "cbt@somayaji-group.com",
     "phone": "+91 73497 45581–85",
@@ -27,7 +27,7 @@
     {
       "label": "About",
       "title": "The company behind OrangeFINNEX.",
-      "text": "From system integration to digital lending marketplaces.",
+      "text": "Founded in 2013. Focused on digital lending.",
       "links": [
         {
           "label": "Who we are",
@@ -36,7 +36,7 @@
         },
         {
           "label": "Our journey",
-          "desc": "From 2013 to digital lending",
+          "desc": "From 2013 to OrangeFINNEX",
           "href": "/about/our-journey/"
         },
         {
@@ -47,7 +47,7 @@
         },
         {
           "label": "SOMAYAJI FinTECH",
-          "desc": "Our technology company",
+          "desc": "Our sister company",
           "href": "https://www.somayaji-fintech.com/",
           "external": true
         }
@@ -55,7 +55,7 @@
     },
     {
       "label": "OrangeFINNEX",
-      "title": "One application. Many lenders.",
+      "title": "Connecting borrowers and lenders.",
       "text": "The digital lending platform and marketplace that connects credit demand with credit supply.",
       "button": {
         "label": "Request a demo",
@@ -86,7 +86,7 @@
     },
     {
       "label": "Partner",
-      "title": "Your marketplace. Our technology.",
+      "title": "Bring digital lending to your market.",
       "text": "Launch OrangeFINNEX on your own infrastructure, or join the network.",
       "button": {
         "label": "Become a partner",
@@ -121,14 +121,14 @@
     }
   ],
   "home": {
-    "heroEyebrow": "OrangeFINNEX, the digital lending platform",
-    "heroTitle": "One application.",
-    "heroTitleLine2": "Many lenders.",
-    "heroText": "SOMAYAJI TechSERV runs OrangeFINNEX, the platform that connects borrowers, merchants and DSAs with banks, NBFCs and MFIs, so credit reaches people the moment they need it.",
+    "heroEyebrow": "Meet OrangeFINNEX",
+    "heroTitle": "The digital lending marketplace",
+    "heroTitleLine2": "connecting borrowers and lenders.",
+    "heroText": "SOMAYAJI TechSERV runs OrangeFINNEX. Borrowers, merchants and DSAs apply once, reach banks, NBFCs and MFIs, and follow the loan digitally from enquiry to payout.",
     "stats": [
       {
         "value": "2013",
-        "label": "system integrator since"
+        "label": "the year our company was founded"
       },
       {
         "value": "6 modules",
@@ -145,15 +145,15 @@
     ],
     "group": {
       "kicker": "Part of the SOMAYAJI Group",
-      "title": "One group. Four specialist companies.",
-      "text": "TechSERV works alongside sister companies in technology, regulatory technology and branding. SOMAYAJI FinTECH builds the platforms. TechSERV brings the market together on them.",
+      "title": "Four specialist companies, working together.",
+      "text": "TechSERV works alongside sister companies in technology, regulatory technology and branding.",
       "thisCompany": "The flagship company of the group, and home of OrangeFINNEX."
     }
   },
   "about": {
     "story": [
-      "SOMAYAJI TechSERV is the flagship company of the SOMAYAJI Group. We run OrangeFINNEX, a digital lending marketplace that connects merchants, businesses and individual borrowers with banks and other lenders.",
-      "We were founded in 2013 as a system integration company and have served over 100 clients across banking, payments and technology infrastructure. That experience now goes into making finance easier to reach."
+      "SOMAYAJI TechSERV is the flagship company of the SOMAYAJI Group and the company behind OrangeFINNEX, a complete digital lending platform where borrowers, merchants and DSAs meet banks, NBFCs and MFIs.",
+      "We have worked with financial institutions since 2013, serving over 100 clients in our first ten years. Through all of it we kept researching, kept pace with change and held on to a bigger vision: to make credit simpler to offer and easier to reach."
     ],
     "models": [
       {
@@ -174,24 +174,19 @@
     ],
     "timeline": [
       {
-        "year": "2013",
-        "title": "The foundation",
-        "text": "We are established as SOMAYAJI Technolabs, a system integration company. We are later renamed SOMAYAJI TechSERV."
+        "year": "2013 to 2023",
+        "title": "Learning, and looking ahead",
+        "text": "We began as SOMAYAJI Technolabs, later renamed SOMAYAJI TechSERV. As a system integrator, we served over 100 clients in core banking, digital payments, cards, ATMs, data centres and loan origination. We always had our eyes on something bigger, and never stopped researching where finance was heading."
       },
       {
-        "year": "Expansion",
-        "title": "Banking technology integration",
-        "text": "We build strategic partnerships and serve over 100 clients across banking, payments and infrastructure, starting with small and mid-sized banks in India."
-      },
-      {
-        "year": "Today",
-        "title": "OrangeFINNEX",
-        "text": "We move from integration to platform-led services, with a digital lending marketplace built on our banking technology experience."
+        "year": "2023 onwards",
+        "title": "The vision becomes OrangeFINNEX",
+        "text": "Years of research and development came together in one product: a complete digital lending platform that takes a loan from first enquiry to final payout."
       },
       {
         "year": "Global vision",
-        "title": "Marketplaces across countries",
-        "text": "We aim to set up digital lending marketplaces around the world, with services suited to each market."
+        "title": "Lending without borders",
+        "text": "We aim to take digital lending marketplaces to countries around the world, each shaped around the needs of its own market."
       }
     ],
     "vision": "To connect borrowers, merchants, DSAs and financial institutions on one intelligent and scalable credit infrastructure.",
